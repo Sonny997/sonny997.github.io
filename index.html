@@ -417,6 +417,8 @@ section.block h2::after {
 .award-list .what { font-size: 15.5px; }
 .award-list .what .ctx { color: var(--muted); }
 .award-list .sub { display: block; color: var(--muted); font-size: 14.5px; margin-top: 3px; }
+/* several dates for one award: stacked beside it, one line above it on phones */
+.award-list .yr-multi span { display: block; }
 .repo-chip {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 10px;
   border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px;
@@ -546,6 +548,8 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
   body { font-size: 16px; }
   .top .wrap { gap: 12px; }
   .news li, .plain li, .award-list li { grid-template-columns: 1fr; gap: 2px; }
+  .award-list .yr-multi span { display: inline; }
+  .award-list .yr-multi span + span::before { content: ", "; }
 }
 @media (prefers-reduced-motion: reduce) {
   .desk-card { transform: none; }
@@ -815,21 +819,9 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
             </div>
           </li>
           <li>
-            <span class="yr">2024.07</span>
+            <span class="yr yr-multi"><span>2023.03</span><span>2024.04</span><span>2024.07</span></span>
             <div class="what">
               <strong>BEST KNU Scholarship</strong><span class="ctx">, Kangwon National University</span>
-            </div>
-          </li>
-          <li>
-            <span class="yr">2024.04</span>
-            <div class="what">
-              <strong>Alumni Association Scholarship</strong><span class="ctx"> (awarded for outstanding GPA), Kangwon National University</span>
-            </div>
-          </li>
-          <li>
-            <span class="yr">2023.03</span>
-            <div class="what">
-              <strong>Academic Excellence Scholarship (Grade A)</strong><span class="ctx">, Kangwon National University</span>
             </div>
           </li>
         </ul>
