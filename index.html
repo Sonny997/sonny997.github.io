@@ -101,6 +101,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 html { scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -514,6 +515,9 @@ section.block h2::after {
 }
 
 footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.to-top { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+.to-top:hover { color: var(--ink); }
 
 /* ---------- scroll reveal ---------- */
 .js-reveal .reveal {
@@ -886,7 +890,10 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Minsoo Kim. Last updated November 2026.</div>
+  <div class="wrap foot">
+    <span>© 2026 Minsoo Kim. All rights reserved.</span>
+    <a class="to-top" href="#about">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
 </footer>
 
 <!-- ================= 3D explore view ================= -->
