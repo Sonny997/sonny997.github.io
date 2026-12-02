@@ -468,6 +468,7 @@ section.block h2::after {
 .viewer-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
 /* blurred copy of the same photo fills the space beside portrait shots */
 .viewer-frame .viewer-bg { object-fit: cover; filter: blur(24px) brightness(0.78) saturate(1.1); transform: scale(1.2); pointer-events: none; cursor: default; }
+.viewer-frame img[hidden] { display: none; }
 .viewer-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-weight: 600; text-align: center; padding: 20px; }
 .viewer-empty[hidden] { display: none; }
 .vnav {
@@ -1094,6 +1095,7 @@ function siteIsDark() {
       if (n > 1) { var pre = new Image(); pre.src = list[(vIndex + 1) % n]; }
     } else {
       viewerImg.hidden = viewerBg.hidden = true;
+      viewerImg.alt = "";
       viewerImg.removeAttribute("src");
       viewerBg.removeAttribute("src");
       viewerEmpty.hidden = false;
