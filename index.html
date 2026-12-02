@@ -465,7 +465,9 @@ section.block h2::after {
   background: var(--chip); border: 1px solid var(--line); touch-action: pan-y; user-select: none;
   box-shadow: 0 24px 40px -32px var(--shadow);
 }
-.viewer-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.viewer-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+/* blurred copy of the same photo fills the space beside portrait shots */
+.viewer-frame .viewer-bg { object-fit: cover; filter: blur(24px) brightness(0.78) saturate(1.1); transform: scale(1.2); pointer-events: none; cursor: default; }
 .viewer-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-weight: 600; text-align: center; padding: 20px; }
 .viewer-empty[hidden] { display: none; }
 .vnav {
@@ -826,6 +828,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
       </div>
       <figure class="viewer" id="viewer">
         <div class="viewer-frame" id="viewer-frame">
+          <img class="viewer-bg" id="viewer-bg" alt="" aria-hidden="true" hidden>
           <img id="viewer-img" alt="" hidden>
           <div class="viewer-empty" id="viewer-empty">Loading photos…</div>
           <button class="vnav vprev" id="viewer-prev" type="button" aria-label="Previous photo" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -1069,6 +1072,7 @@ function siteIsDark() {
   var places = Array.prototype.slice.call(document.querySelectorAll(".place[data-slug]"));
   var viewerFrame = document.getElementById("viewer-frame");
   var viewerImg = document.getElementById("viewer-img");
+  var viewerBg = document.getElementById("viewer-bg");
   var viewerEmpty = document.getElementById("viewer-empty");
   var viewerPrev = document.getElementById("viewer-prev");
   var viewerNext = document.getElementById("viewer-next");
@@ -1083,14 +1087,15 @@ function siteIsDark() {
     viewerCap.textContent = placeName(current);
     if (n) {
       vIndex = (vIndex + n) % n;
-      viewerImg.src = list[vIndex];
+      viewerImg.src = viewerBg.src = list[vIndex];
       viewerImg.alt = placeName(current) + ", photo " + (vIndex + 1) + " of " + n;
-      viewerImg.hidden = false;
+      viewerImg.hidden = viewerBg.hidden = false;
       viewerEmpty.hidden = true;
       if (n > 1) { var pre = new Image(); pre.src = list[(vIndex + 1) % n]; }
     } else {
-      viewerImg.hidden = true;
+      viewerImg.hidden = viewerBg.hidden = true;
       viewerImg.removeAttribute("src");
+      viewerBg.removeAttribute("src");
       viewerEmpty.hidden = false;
       viewerEmpty.textContent = !current.photos ? "Loading photos…"
         : current.classList.contains("next") ? "Photos after the trip" : "Photos coming soon";

@@ -1,5 +1,7 @@
 # Claude Code 작업 메모·개인 설정 (공개 저장소에 올리지 않음)
 .claude/
+# 여행 사진 원본을 잠깐 올려 두는 곳 (줄인 사진만 assets/img/travel/ 에 올림)
+_incoming/
 # 압축 파일, 맥 부산물
 *.zip
 .DS_Store
