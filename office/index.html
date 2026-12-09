@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minsoo Kim | Office</title>
+<meta name="description" content="Walk into Minsoo Kim's office in 3D, seen through a head-mounted camera: papers on the shelf, the newest blog post in the notebook, news on the cork board.">
+<script>
+  // Same theme rule as the main page: Seoul time until the visitor picks one. Preview with ?hour=22.
+  (function () {
+    var t = null, h = 12, m = 0;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    var q = /[?&]hour=(\d+(?:\.\d+)?)/.exec(location.search);
+    if (q) { h = parseFloat(q[1]); t = null; }
+    else {
+      try {
+        new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+          .formatToParts(new Date()).forEach(function (x) { if (x.type === "hour") h = +x.value; if (x.type === "minute") m = +x.value; });
+      } catch (e) {}
+      h += m / 60;
+    }
+    var night = t ? t === "dark" : (h >= 19.5 || h < 5.5);
+    document.documentElement.setAttribute("data-theme", night ? "dark" : "light");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232c6b70%22/%3E%3Ccircle cx=%2276%22 cy=%2224%22 r=%2210%22 fill=%22%23e0524a%22/%3E%3Ctext x=%2246%22 y=%2268%22 font-size=%2244%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EMK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/office.css?v=1">
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="markers" aria-label="Objects in the office"></div>
+
+<!-- Head-cam overlay: corner brackets, REC timer, Seoul timestamp, gaze dot and narration. -->
+<div class="hud" id="hud" aria-hidden="true">
+  <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
+  <p class="hud-rec"><span class="hud-dot"></span>REC <span class="hud-timer">00:00:00</span></p>
+  <p class="hud-stamp"></p>
+</div>
+<div class="gaze" id="gaze" aria-hidden="true"></div>
+<p class="narration" id="narration" role="status" aria-live="polite"></p>
+
+<!-- Top bar -->
+<nav class="topbar">
+  <div class="top-left">
+    <a class="brand" href="#" data-action="home">Minsoo Kim <span>· Office</span></a>
+    <button class="clock" id="clock" type="button" title="Seoul time. The office turns to night after sunset in Seoul. Click to switch.">
+      <span class="clock-icon" aria-hidden="true"></span><span class="clock-place">Seoul</span><span class="clock-time">--:-- KST</span>
+    </button>
+  </div>
+  <div class="top-links">
+    <button class="only-inside stop" data-action="exit"><span class="stop-square" aria-hidden="true"></span>Stop</button>
+    <a class="hide-sm" href="../blog/">Blog</a>
+    <a href="../">Main site</a>
+  </div>
+</nav>
+
+<!-- Lobby: the wall outside. The camera's screen is a hole in the wall, so the room shows through it. -->
+<section class="lobby" id="lobby" aria-label="Entrance">
+  <div class="lobby-row">
+    <header class="plate">
+      <p class="eyebrow">Office</p>
+      <div class="plate-head">
+        <img src="../assets/img/profile.jpg" alt="Portrait of Minsoo Kim" onerror="this.remove()">
+        <div>
+          <h1>Minsoo Kim</h1>
+          <p class="plate-role">Integrated M.S.-Ph.D. student</p>
+        </div>
+      </div>
+      <p class="plate-affil"><a href="https://visualai.khu.ac.kr/" target="_blank" rel="noopener">Visual AI Lab</a>, Kyung Hee University</p>
+      <p class="plate-tagline">I study video from the egocentric view, recorded through the eyes of the person living each moment. So this office is shown the same way: through a camera on my head.</p>
+      <div class="plate-links">
+        <a class="btn btn-primary" href="mailto:raser0405@khu.ac.kr">Email</a>
+        <a class="btn btn-ghost" href="../assets/cv.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="btn btn-ghost" href="https://github.com/Sonny997" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="../blog/">Blog</a>
+      </div>
+      <p class="only-sm">Prefer a plain page? <a href="../">Main site</a></p>
+    </header>
+
+    <div class="cam">
+      <div class="viewfinder">
+        <span class="vf-corner tl"></span><span class="vf-corner tr"></span><span class="vf-corner bl"></span><span class="vf-corner br"></span>
+        <span class="vf-stby"><i></i>STBY</span>
+        <span class="vf-tc">00:00:00</span>
+        <span class="vf-cross" aria-hidden="true"></span>
+        <span class="vf-meta">EGO · 1080p · 30fps</span>
+        <span class="vf-bat" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <button class="rec-btn" id="rec-btn" data-action="enter" aria-label="Start recording and walk into the office">
+        <span class="rec-ring"><span class="rec-core"></span></span>
+        <span class="rec-text"><b>Press REC</b><small>to walk in with my head camera</small></span>
+      </button>
+    </div>
+
+    <aside class="board" aria-label="Today">
+      <p class="eyebrow">Today</p>
+      <div class="lobby-post" id="lobby-post" hidden>
+        <a href="../blog/">
+          <span class="lp-top"><span class="lp-kind"></span><span class="lp-date"></span></span>
+          <b class="lp-title"></b>
+          <span class="lp-more">Read the newest post →</span>
+        </a>
+      </div>
+      <h3 class="board-sub">Latest news</h3>
+      <ul class="board-news" id="lobby-news"></ul>
+      <h3 class="board-sub board-dir">Inside the office</h3>
+      <div class="board-directory board-dir" id="lobby-directory"></div>
+    </aside>
+  </div>
+  <div class="lobby-floor"></div>
+  <p class="credit">3D office framework adapted from <a href="https://github.com/jong980812/walk-in-homepage" target="_blank" rel="noopener">walk-in-homepage</a> by Jongseo Lee (MIT)</p>
+</section>
+
+<!-- Section chips: a keyboard and phone friendly way into every panel -->
+<p class="hint" id="hint">Click a numbered object to open it · drag to look around</p>
+<nav class="chips" id="chips" aria-label="Sections">
+  <button class="chip-tour" data-action="tour">Tour →</button>
+</nav>
+
+<!-- Detail panel -->
+<aside class="panel" id="panel" aria-hidden="true" aria-labelledby="panel-title">
+  <div class="panel-head">
+    <div>
+      <p class="panel-eyebrow" id="panel-eyebrow"></p>
+      <h2 class="panel-title" id="panel-title" tabindex="-1"></h2>
+    </div>
+    <button class="panel-close" data-action="close" aria-label="Close panel">×</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+  <div class="panel-foot">
+    <button class="foot-btn" data-action="prev" id="foot-prev"></button>
+    <span class="foot-count" id="foot-count"></span>
+    <button class="foot-btn next" data-action="next" id="foot-next"></button>
+  </div>
+</aside>
+
+<p class="scene-error" id="scene-error" role="alert" hidden></p>
+
+<noscript><div class="noscript">This page needs JavaScript. Everything here is also on the <a href="../">main page</a>.</div></noscript>
+
+<!-- ================= Panel content =================
+     Slots marked data-fill are filled from the main page (../index.html) and the blog's post list,
+     so edit those, not this file. -->
+
+<template id="tpl-about">
+  <div class="about-head">
+    <img data-fill="photo" src="../assets/img/profile.jpg" alt="Portrait of Minsoo Kim">
+    <div>
+      <p class="about-name">Minsoo Kim</p>
+      <p class="about-affil" data-fill="affil">Integrated M.S.-Ph.D. student<br>Visual AI Lab, Kyung Hee University</p>
+    </div>
+  </div>
+  <div class="about-intro" data-fill="intro"></div>
+  <div class="callout">
+    <b>Why a head camera?</b>
+    <p>Egocentric video is filmed by the person doing the task. Here you wear the camera: the dot is your gaze, and the line under the screen narrates what you do the way Ego4D narrates its videos, with <code>C</code> as the camera wearer.</p>
+  </div>
+  <h3 class="p-sub">Research interests</h3>
+  <ul class="tag-list" data-fill="interests"></ul>
+  <h3 class="p-sub">Education</h3>
+  <ul class="timeline" data-fill="education"></ul>
+</template>
+
+<template id="tpl-publications">
+  <div class="pub-list" data-fill="pubs"></div>
+  <p class="panel-more"><a href="../#publications">Filter by topic on the main page →</a></p>
+</template>
+
+<template id="tpl-news">
+  <div class="news-list" data-fill="news"></div>
+</template>
+
+<template id="tpl-blog">
+  <p class="p-lead">One paper review and one study note at a time, on egocentric video and video understanding.</p>
+  <div class="post-list" data-fill="posts"></div>
+  <p class="panel-actions"><a class="btn btn-primary" href="../blog/">All posts →</a><a class="btn btn-ghost" href="../blog/#path">Reading path</a></p>
+</template>
+
+<template id="tpl-experience">
+  <div data-fill="experience"></div>
+</template>
+
+<template id="tpl-awards">
+  <ul class="recog" data-fill="awards"></ul>
+  <h3 class="p-sub">Skills</h3>
+  <div class="skills" data-fill="skills"></div>
+</template>
+
+<template id="tpl-travel">
+  <p data-fill="intro"></p>
+  <div class="places" data-fill="places"></div>
+  <p class="panel-more"><a href="../#travel">Open the photo gallery on the main page →</a></p>
+</template>
+
+<template id="tpl-contact">
+  <p>I'm happy to talk about egocentric video, video QA, or anything in this office.</p>
+  <ul class="contact-list" data-fill="contact"></ul>
+  <p class="panel-actions"><a class="btn btn-primary" href="mailto:raser0405@khu.ac.kr">Send an email</a><a class="btn btn-ghost" href="../assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
+</template>
+
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>

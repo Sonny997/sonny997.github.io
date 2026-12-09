@@ -31,6 +31,30 @@
     syncToggle();
   }
 
+  /* ---------- Seoul clock: day and night follow Seoul time until the visitor picks a theme ---------- */
+  var clockBtn = document.getElementById("clock");
+  var clockTime = document.getElementById("clock-time");
+  function savedTheme() {
+    try { var t = localStorage.getItem("theme"); return t === "light" || t === "dark" ? t : null; } catch (e) { return null; }
+  }
+  function tickClock() {
+    if (!window.seoulHour) return;
+    var h = window.seoulHour(), hh = Math.floor(h) % 24, mm = Math.round((h - Math.floor(h)) * 60) % 60;
+    var label = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+    if (clockTime) clockTime.textContent = label;
+    if (!savedTheme()) {
+      var want = window.seoulIsNight() ? "dark" : "light";
+      if (root.getAttribute("data-theme") !== want) { root.setAttribute("data-theme", want); if (themeBtn) syncToggle(); }
+    }
+  }
+  if (clockBtn) clockBtn.addEventListener("click", function () {
+    try { localStorage.removeItem("theme"); } catch (e) {}
+    tickClock();
+    if (themeBtn) syncToggle();
+  });
+  tickClock();
+  setInterval(tickClock, 30000);
+
   var list = document.getElementById("post-list");
   if (list) initHome(list);
   var prose = document.getElementById("prose");
