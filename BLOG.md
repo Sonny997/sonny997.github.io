@@ -10,7 +10,7 @@ GitHub Pages가 Jekyll로 블로그를 만들어 주기 때문에, 마크다운 
 | --- | --- |
 | `_posts/` | 글이 들어가는 곳. 글 하나 = 파일 하나 |
 | `_drafts/` | 글 틀(리뷰, 공부). 여기 있는 파일은 사이트에 올라가지 않음 |
-| `_data/reading_path.yml` | 블로그의 Reading path (읽을 논문 순서). 논문을 더하거나 순서를 바꿀 때 고침 |
+| `_data/reading_path.yml` | Reading path의 다섯 단계 이름과 색. 칸(타일)은 여기 적지 않고, 글을 올릴 때마다 자동으로 생김 |
 | `blog/index.html` | 블로그 첫 화면. 고칠 일 없음 |
 | `blog/posts.json` | 메인 페이지 Blog 칸이 최신 글 3개를 읽어 가는 목록. 고칠 일 없음 |
 | `_layouts/`, `_includes/` | 글 화면 틀 |
@@ -39,14 +39,15 @@ git push
 | `title` | 글 제목 | 필요 |
 | `date` | 날짜. 오늘보다 미래면 사이트에 안 보임 | 필요 |
 | `kind` | `review` (논문 리뷰) 또는 `study` (공부) | 필요 |
+| `stage` | Reading path 단계 번호 0~4. 적으면 그 단계에 이 글의 칸이 하나 생김 | 권장 |
+| `short` | 짧은 이름 (예: `"Ego4D"`). Reading path 칸과 Paper chain에 보이고, 다른 글이 이 글을 찾을 때 쓰는 이름 | 권장 |
 | `summary` | 목록과 메인 페이지 카드에 보이는 한두 문장 | 권장 |
 | `tldr` | 글 맨 위 "In one line" 상자 | 선택 |
 | `topics` | 주제 태그. 블로그 목록에서 눌러 거를 수 있음 | 권장 |
 | `venue` | 학회·연도 (예: `"CVPR 2022"`) | 리뷰면 권장 |
 | `paper` | 논문 정보 상자: `title`, `authors`, `url`, `code`, `project` | 리뷰면 권장 |
-| `paper_key` | `_data/reading_path.yml` 의 `key`. 같으면 Reading path 칸이 이 글로 연결되고 진행률이 올라감 | 리뷰면 권장 |
-| `builds_on` | 이 논문이 바탕으로 삼은 논문들 (reading path의 key, 없으면 그냥 이름) | 선택 |
-| `read_next` | 이어서 읽을 논문들. 글 아래 Paper chain 칸에 보임 | 선택 |
+| `builds_on` | 이 논문이 바탕으로 삼은 논문들. `"EPIC-KITCHENS (ECCV 2018)"` 처럼 이름 (학회) 로 씀 | 선택 |
+| `read_next` | 이어서 읽을 논문들. 쓰는 법은 `builds_on` 과 같음 | 선택 |
 | `thumb` | 목록에 보일 작은 그림 경로 | 선택 |
 
 글자에 `:` 나 `[` 가 들어가면 `"..."` 로 감싸 주세요.
@@ -91,12 +92,14 @@ $$
 {: .question}
 ```
 
-## Reading path 고치기
+## Reading path 와 Paper chain
 
-`_data/reading_path.yml` 에서 단계(stage)와 논문(items)을 바꿉니다.
-논문 하나는 `{ key, short, venue, title }` 네 칸이고, `key` 는 겹치면 안 됩니다.
-리뷰 글의 `paper_key` 를 같은 값으로 쓰면 그 칸이 "Reviewed" 링크로 바뀝니다.
-아직 리뷰하지 않은 첫 논문에는 "Up next" 표시가 자동으로 붙습니다.
+- Reading path는 미리 정해 둔 목록이 아니라, 글을 올릴 때마다 칸이 하나씩 생기는 방식입니다.
+  글의 `stage` 에 0~4를 적으면 그 단계에 칸이 생기고, 단계 안에서는 먼저 쓴 글이 앞에 옵니다.
+- 단계 이름과 색은 `_data/reading_path.yml` 에서 바꿉니다. 번호(`id`)는 글이 가리키므로 그대로 두세요.
+- Paper chain의 `builds_on`, `read_next` 는 `"VSI-Bench (CVPR 2025)"` 처럼 이름과 학회를 적습니다.
+  나중에 `short: "VSI-Bench"` 인 리뷰를 올리면, 예전 글들의 그 칸이 자동으로 새 리뷰 링크로 바뀝니다.
+  이름은 대소문자와 띄어쓰기를 무시하고 맞춥니다 (`Depth Anything 3` 과 `depth-anything-3` 은 같은 이름).
 
 ## 잘 안 될 때
 

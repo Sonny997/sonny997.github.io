@@ -306,9 +306,14 @@ a.tile {
 a.tile::before { opacity: 1; }
 a.tile .st { color: var(--accent); }
 a.tile:hover { transform: translateY(-3px); box-shadow: 0 20px 30px -22px var(--shadow); }
-.tile.next { border-color: var(--accent); border-width: 1.5px; }
-.tile.next::before { opacity: 1; }
-.tile.next .st { color: var(--accent); }
+.tile.study .v { color: var(--peach-ink); }
+.tile.ghost {
+  align-items: center; justify-content: center; text-align: center; gap: 2px;
+  background: transparent; border-color: color-mix(in srgb, var(--stage) 70%, var(--line));
+}
+.tile.ghost::before { display: none; }
+.tile.ghost .plus { font-size: 26px; font-weight: 600; line-height: 1; color: var(--muted); }
+.tile.ghost .t { -webkit-line-clamp: 1; }
 
 /* ---------- post page ---------- */
 .post-head { padding: 46px 0 8px; }

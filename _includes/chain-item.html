@@ -1,8 +1,16 @@
-{%- comment -%} One paper in the "Paper chain" box. include.key: a reading-path key or any text. {%- endcomment -%}
-{%- assign ci = include.items | where: "key", include.key | first -%}
-{%- assign cp = site.posts | where: "paper_key", include.key | first -%}
-{%- if cp -%}
-<a class="chain-item" href="{{ cp.url | relative_url }}">{{ ci.short | default: cp.title }}<small>{{ ci.venue | default: cp.venue }}{% if ci.venue or cp.venue %} · {% endif %}Reviewed</small></a>
+{%- comment -%}
+  One paper in the "Paper chain" box. include.entry is a name such as "VSI-Bench (CVPR 2025)".
+  It links to a post when the name before " (" matches that post's `short` (or `paper_key`).
+{%- endcomment -%}
+{%- assign ci_name = include.entry | split: " (" | first | strip -%}
+{%- assign ci_slug = ci_name | slugify -%}
+{%- assign ci_post = nil -%}
+{%- for p in site.posts -%}
+  {%- assign p_key = p.paper_key | default: p.short | default: "" | slugify -%}
+  {%- if p_key != "" and p_key == ci_slug -%}{%- assign ci_post = p -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if ci_post -%}
+<a class="chain-item" href="{{ ci_post.url | relative_url }}">{{ ci_post.short | default: ci_post.title }}<small>{% if ci_post.kind == "study" %}Study note{% else %}{{ ci_post.venue }}{% if ci_post.venue %} · {% endif %}Reviewed{% endif %}</small></a>
 {%- else -%}
-<span class="chain-item">{{ ci.short | default: include.key }}{% if ci.venue %}<small>{{ ci.venue }} · Not reviewed yet</small>{% endif %}</span>
+<span class="chain-item">{{ ci_name }}<small>{% if include.entry contains " (" %}{{ include.entry | split: " (" | last | remove: ")" }} · {% endif %}Not yet</small></span>
 {%- endif -%}

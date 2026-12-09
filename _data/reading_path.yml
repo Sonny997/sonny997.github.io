@@ -1,91 +1,25 @@
-# Reading path shown on the blog page (blog/).
-# - key: a short id. Put the same value in a post's `paper_key` and the tile turns into a link to that review.
-# - short: the name on the tile. title: the full paper title. venue: where it was published.
-# Add, remove or reorder papers freely. Keys must stay unique.
+# The five stages shown in the blog's Reading path.
+# Tiles are not listed here: each post with `stage: <id>` in its front matter adds its own tile.
+# You can rename a stage or change its color. Keep the ids, because posts point to them.
 
 stages:
   - id: 0
     name: Foundations
     ko: 공통 기초
     color: "#d5c3ea"
-    items:
-      - { key: transformer, short: "Transformer", venue: "NeurIPS 2017", title: "Attention Is All You Need" }
-      - { key: vit, short: "ViT", venue: "ICLR 2021", title: "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale" }
-      - { key: clip, short: "CLIP", venue: "ICML 2021", title: "Learning Transferable Visual Models From Natural Language Supervision" }
-      - { key: mae, short: "MAE", venue: "CVPR 2022", title: "Masked Autoencoders Are Scalable Vision Learners" }
-      - { key: llava, short: "LLaVA", venue: "NeurIPS 2023", title: "Visual Instruction Tuning" }
-      - { key: dpo, short: "DPO", venue: "NeurIPS 2023", title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model" }
-      - { key: deepseek-r1, short: "DeepSeek-R1", venue: "Nature 2025", title: "DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning" }
-
   - id: 1
     name: Video basics
     ko: 비디오 기초
     color: "#b6d4e8"
-    items:
-      - { key: two-stream, short: "Two-Stream", venue: "NeurIPS 2014", title: "Two-Stream Convolutional Networks for Action Recognition in Videos" }
-      - { key: tsn, short: "TSN", venue: "ECCV 2016", title: "Temporal Segment Networks: Towards Good Practices for Deep Action Recognition" }
-      - { key: i3d, short: "I3D", venue: "CVPR 2017", title: "Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset" }
-      - { key: non-local, short: "Non-local", venue: "CVPR 2018", title: "Non-local Neural Networks" }
-      - { key: slowfast, short: "SlowFast", venue: "ICCV 2019", title: "SlowFast Networks for Video Recognition" }
-      - { key: timesformer, short: "TimeSformer", venue: "ICML 2021", title: "Is Space-Time Attention All You Need for Video Understanding?" }
-      - { key: vivit, short: "ViViT", venue: "ICCV 2021", title: "ViViT: A Video Vision Transformer" }
-      - { key: videomae, short: "VideoMAE", venue: "NeurIPS 2022", title: "VideoMAE: Masked Autoencoders are Data-Efficient Learners for Self-Supervised Video Pre-Training" }
-      - { key: moment-detr, short: "Moment-DETR", venue: "NeurIPS 2021", title: "QVHighlights: Detecting Moments and Highlights in Videos via Natural Language Queries" }
-
   - id: 2
     name: Video-language
     ko: 비디오-언어, Video-LLM
     color: "#c5e1c0"
-    items:
-      - { key: howto100m, short: "HowTo100M", venue: "ICCV 2019", title: "HowTo100M: Learning a Text-Video Embedding by Watching Hundred Million Narrated Video Clips" }
-      - { key: mil-nce, short: "MIL-NCE", venue: "CVPR 2020", title: "End-to-End Learning of Visual Representations from Uncurated Instructional Videos" }
-      - { key: flamingo, short: "Flamingo", venue: "NeurIPS 2022", title: "Flamingo: a Visual Language Model for Few-Shot Learning" }
-      - { key: blip-2, short: "BLIP-2", venue: "ICML 2023", title: "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models" }
-      - { key: video-chatgpt, short: "Video-ChatGPT", venue: "ACL 2024", title: "Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models" }
-      - { key: video-llava, short: "Video-LLaVA", venue: "EMNLP 2024", title: "Video-LLaVA: Learning United Visual Representation by Alignment Before Projection" }
-      - { key: ma-lmm, short: "MA-LMM", venue: "CVPR 2024", title: "MA-LMM: Memory-Augmented Large Multimodal Model for Long-Term Video Understanding" }
-      - { key: mvbench, short: "MVBench", venue: "CVPR 2024", title: "MVBench: A Comprehensive Multi-modal Video Understanding Benchmark" }
-      - { key: video-mme, short: "Video-MME", venue: "CVPR 2025", title: "Video-MME: The First-Ever Comprehensive Evaluation Benchmark of Multi-modal LLMs in Video Analysis" }
-      - { key: video-r1, short: "Video-R1", venue: "NeurIPS 2025", title: "Video-R1: Reinforcing Video Reasoning in MLLMs" }
-
   - id: 3
     name: Egocentric
     ko: 1인칭 영상
     color: "#f4dd9c"
-    items:
-      - { key: ego-outlook, short: "Ego Outlook (survey)", venue: "IJCV 2024", title: "An Outlook into the Future of Egocentric Vision" }
-      - { key: epic-kitchens, short: "EPIC-KITCHENS", venue: "ECCV 2018", title: "Scaling Egocentric Vision: The EPIC-KITCHENS Dataset" }
-      - { key: ego4d, short: "Ego4D", venue: "CVPR 2022", title: "Ego4D: Around the World in 3,000 Hours of Egocentric Video" }
-      - { key: ego-exo4d, short: "Ego-Exo4D", venue: "CVPR 2024", title: "Ego-Exo4D: Understanding Skilled Human Activity from First- and Third-Person Perspectives" }
-      - { key: egovlp, short: "EgoVLP", venue: "NeurIPS 2022", title: "Egocentric Video-Language Pretraining" }
-      - { key: lavila, short: "LaViLa", venue: "CVPR 2023", title: "Learning Video Representations from Large Language Models" }
-      - { key: egoschema, short: "EgoSchema", venue: "NeurIPS 2023", title: "EgoSchema: A Diagnostic Benchmark for Very Long-form Video Language Understanding" }
-      - { key: hourvideo, short: "HourVideo", venue: "NeurIPS 2024", title: "HourVideo: 1-Hour Video-Language Understanding" }
-      - { key: egolife, short: "EgoLife", venue: "CVPR 2025", title: "EgoLife: Towards Egocentric Life Assistant" }
-      - { key: hd-epic, short: "HD-EPIC", venue: "CVPR 2025", title: "HD-EPIC: A Highly-Detailed Egocentric Video Dataset" }
-      - { key: egothinker, short: "EgoThinker", venue: "NeurIPS 2025", title: "EgoThinker: Unveiling Egocentric Reasoning with Spatio-Temporal CoT" }
-      - { key: minerva-ego, short: "Minerva-Ego", venue: "CVPR 2026", title: "Minerva-Ego: Spatiotemporal Hints for Egocentric Video Understanding" }
-
   - id: 4
     name: Streaming & space
     ko: 스트리밍, 공간 기억
     color: "#f6c9a8"
-    items:
-      - { key: vsi-bench, short: "VSI-Bench", venue: "CVPR 2025", title: "Thinking in Space: How Multimodal Large Language Models See, Remember, and Recall Spaces" }
-      - { key: spatial-mllm, short: "Spatial-MLLM", venue: "NeurIPS 2025", title: "Spatial-MLLM: Boosting MLLM Capabilities in Visual-based Spatial Intelligence" }
-      - { key: vlm-3r, short: "VLM-3R", venue: "CVPR 2026", title: "VLM-3R: Vision-Language Models Augmented with Instruction-Aligned 3D Reconstruction" }
-      - { key: cambrian-s, short: "Cambrian-S", venue: "ICLR 2026", title: "Cambrian-S: Towards Spatial Supersensing in Video" }
-      - { key: ost-bench, short: "OST-Bench", venue: "NeurIPS 2025", title: "OST-Bench: Evaluating the Capabilities of MLLMs in Online Spatio-temporal Scene Understanding" }
-      - { key: ego-spatial-cognition, short: "Out of Sight, Not Out of Mind", venue: "3DV 2025", title: "Spatial Cognition from Egocentric Video: Out of Sight, Not Out of Mind" }
-      - { key: dust3r, short: "DUSt3R", venue: "CVPR 2024", title: "DUSt3R: Geometric 3D Vision Made Easy" }
-      - { key: vggt, short: "VGGT", venue: "CVPR 2025", title: "VGGT: Visual Geometry Grounded Transformer" }
-      - { key: depth-anything-3, short: "Depth Anything 3", venue: "ICLR 2026", title: "Depth Anything 3: Recovering the Visual Space from Any Views" }
-      - { key: grounding-dino, short: "Grounding DINO", venue: "ECCV 2024", title: "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection" }
-      - { key: sam-2, short: "SAM 2", venue: "ICLR 2025", title: "SAM 2: Segment Anything in Images and Videos" }
-      - { key: videollm-online, short: "VideoLLM-online", venue: "CVPR 2024", title: "VideoLLM-online: Online Video Large Language Model for Streaming Video" }
-      - { key: dispider, short: "Dispider", venue: "CVPR 2025", title: "Dispider: Enabling Video LLMs with Active Real-Time Interaction via Disentangled Perception, Decision, and Reaction" }
-      - { key: flash-vstream, short: "Flash-VStream", venue: "ICCV 2025", title: "Flash-VStream: Efficient Real-Time Understanding for Long Video Streams" }
-      - { key: ovo-bench, short: "OVO-Bench", venue: "CVPR 2025", title: "OVO-Bench: How Far is Your Video-LLMs from Real-World Online Video Understanding?" }
-      - { key: egosat, short: "EgoSAT", venue: "ECCV 2026", title: "EgoSAT: A Comprehensive Benchmark of Egocentric Streaming Interaction Understanding" }
-      - { key: egostream, short: "EgoStream", venue: "NeurIPS 2026", title: "EgoStream: A Diagnostic Benchmark for Streaming Episodic Memory in Egocentric Vision" }
-      - { key: ucs-bench, short: "UCS-Bench", venue: "ICML 2026", title: "Keep It in Mind: User Centric Continual Spatial Intelligence Reasoning in Egocentric Video Streams" }

@@ -3,11 +3,13 @@
 title: "InfoNCE 수식 전개"
 date: 2026-12-11
 kind: study
+short: "InfoNCE"
+stage: 0
 topics: ["Contrastive Learning", "Math"]
 summary: "목록에 보이는 한두 문장 요약"
 tldr: "이 개념을 한 줄로 말하면"
 builds_on: []
-read_next: ["clip"]
+read_next: ["CLIP (ICML 2021)"]
 ---
 
 ## 왜 필요한가

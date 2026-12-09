@@ -3,8 +3,9 @@
 title: "논문 이름 리뷰"
 date: 2026-12-10
 kind: review
+short: "Ego4D"
+stage: 3
 venue: "CVPR 2022"
-paper_key: ego4d
 paper:
   title: "논문 전체 제목"
   authors: "First Author et al."
@@ -14,8 +15,8 @@ paper:
 topics: ["Egocentric", "Dataset"]
 summary: "블로그 목록과 메인 페이지 카드에 보이는 한두 문장 요약"
 tldr: "이 논문을 한 줄로 말하면"
-builds_on: ["epic-kitchens"]
-read_next: ["egovlp", "egoschema"]
+builds_on: ["EPIC-KITCHENS (ECCV 2018)"]
+read_next: ["EgoVLP (NeurIPS 2022)", "EgoSchema (NeurIPS 2023)"]
 thumb: ""
 ---
 

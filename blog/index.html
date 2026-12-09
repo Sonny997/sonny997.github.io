@@ -9,20 +9,18 @@ summary: Paper reviews and study notes on egocentric video and video understandi
 {%- assign studies = site.posts | where: "kind", "study" -%}
 {%- assign n_review = site.posts.size | minus: studies.size -%}
 {%- assign stages = site.data.reading_path.stages -%}
-{%- assign path_total = 0 -%}
-{%- assign path_done = 0 -%}
-{%- assign next_key = "" -%}
-{%- assign next_stage = "" -%}
+{%- assign stages_started = 0 -%}
 {%- for stage in stages -%}
-  {%- for it in stage.items -%}
-    {%- assign path_total = path_total | plus: 1 -%}
-    {%- assign hit = site.posts | where: "paper_key", it.key | first -%}
-    {%- if hit -%}
-      {%- assign path_done = path_done | plus: 1 -%}
-    {%- elsif next_key == "" -%}
-      {%- assign next_key = it.key -%}{%- assign next_stage = stage.id -%}
-    {%- endif -%}
+  {%- assign sid = stage.id | append: "" -%}
+  {%- for p in site.posts -%}
+    {%- assign ps = p.stage | append: "" -%}
+    {%- if ps == sid -%}{%- assign stages_started = stages_started | plus: 1 -%}{%- break -%}{%- endif -%}
   {%- endfor -%}
+{%- endfor -%}
+{%- assign current_stage = "" -%}
+{%- for p in site.posts -%}
+  {%- assign ps = p.stage | append: "" -%}
+  {%- if ps != "" -%}{%- assign current_stage = ps -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
 
 <section class="blog-hero">
@@ -35,7 +33,7 @@ summary: Paper reviews and study notes on egocentric video and video understandi
       <ul class="stats" aria-label="Blog at a glance">
         <li><b>{{ n_review }}</b> paper reviews</li>
         <li><b>{{ studies.size }}</b> study notes</li>
-        <li>Reading path <b>{{ path_done }} / {{ path_total }}</b></li>
+        <li>Stages started <b>{{ stages_started }} / {{ stages.size }}</b></li>
       </ul>
     </div>
     <div class="streak-card" id="streak">
@@ -87,36 +85,33 @@ summary: Paper reviews and study notes on egocentric video and video understandi
 <section class="block" id="path" tabindex="-1">
   <div class="wrap">
     <h2>Reading path</h2>
-    <p class="path-intro">The order I am reading in, from the basics of video models to streaming egocentric video. A tile turns into a link once its review is up.</p>
-    <div class="stage-tabs" role="tablist" aria-label="Stages" data-current="{{ next_stage }}">
+    <p class="path-intro">Every post finds its place in one of five stages, from the basics of video models to streaming egocentric video. Each new review or study note adds a tile here.</p>
+    <div class="stage-tabs" role="tablist" aria-label="Stages" data-current="{{ current_stage }}">
       {%- for stage in stages -%}
-      {%- assign done = 0 -%}
-      {%- for it in stage.items -%}{%- assign hit = site.posts | where: "paper_key", it.key | first -%}{%- if hit -%}{%- assign done = done | plus: 1 -%}{%- endif -%}{%- endfor %}
-      <button class="stage-tab" type="button" role="tab" id="tab-{{ stage.id }}" aria-controls="stage-{{ stage.id }}" aria-selected="false" data-stage="{{ stage.id }}" style="--stage: {{ stage.color }}"><span class="num">{{ stage.id }}</span>{{ stage.name }}<span class="count">{{ done }}/{{ stage.items.size }}</span></button>
+      {%- assign sid = stage.id | append: "" -%}
+      {%- assign n = 0 -%}
+      {%- for p in site.posts -%}{%- assign ps = p.stage | append: "" -%}{%- if ps == sid -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
+      <button class="stage-tab" type="button" role="tab" id="tab-{{ stage.id }}" aria-controls="stage-{{ stage.id }}" aria-selected="false" data-stage="{{ stage.id }}" style="--stage: {{ stage.color }}"><span class="num">{{ stage.id }}</span>{{ stage.name }}<span class="count">{{ n }}</span></button>
       {%- endfor %}
     </div>
+    {%- assign oldest_first = site.posts | reverse -%}
     {%- for stage in stages %}
-    {%- assign done = 0 -%}
-    {%- for it in stage.items -%}{%- assign hit = site.posts | where: "paper_key", it.key | first -%}{%- if hit -%}{%- assign done = done | plus: 1 -%}{%- endif -%}{%- endfor -%}
-    {%- assign pct = 0 -%}
-    {%- if stage.items.size > 0 %}{% assign pct = done | times: 100 | divided_by: stage.items.size %}{% endif %}
+    {%- assign sid = stage.id | append: "" -%}
+    {%- assign n = 0 -%}
+    {%- for p in site.posts -%}{%- assign ps = p.stage | append: "" -%}{%- if ps == sid -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
     <div class="stage-panel" role="tabpanel" id="stage-{{ stage.id }}" aria-labelledby="tab-{{ stage.id }}" data-stage="{{ stage.id }}" style="--stage: {{ stage.color }}">
       <div class="stage-meta">
         <h3>Stage {{ stage.id }}. {{ stage.name }}<small>{{ stage.ko }}</small></h3>
-        <div class="meter" aria-hidden="true"><span style="width: {{ pct }}%"></span></div>
-        <span class="meter-text">{{ done }} of {{ stage.items.size }} reviewed</span>
+        <span class="meter-text">{{ n }} {% if n == 1 %}post{% else %}posts{% endif %}</span>
       </div>
       <ul class="tiles">
-        {%- for it in stage.items %}
-        {%- assign hit = site.posts | where: "paper_key", it.key | first %}
-        <li>
-          {%- if hit %}
-          <a class="tile" href="{{ hit.url | relative_url }}"><span class="v">{{ it.venue }}</span><span class="s">{{ it.short }}</span><span class="t">{{ it.title }}</span><span class="st">Reviewed →</span></a>
-          {%- else %}
-          <div class="tile{% if it.key == next_key %} next{% endif %}"><span class="v">{{ it.venue }}</span><span class="s">{{ it.short }}</span><span class="t">{{ it.title }}</span><span class="st">{% if it.key == next_key %}Up next{% else %}To read{% endif %}</span></div>
-          {%- endif %}
-        </li>
+        {%- for p in oldest_first %}
+        {%- assign ps = p.stage | append: "" %}
+        {%- if ps == sid %}
+        <li><a class="tile{% if p.kind == 'study' %} study{% endif %}" href="{{ p.url | relative_url }}"><span class="v">{% if p.kind == "study" %}Study{% else %}{{ p.venue | default: "Paper Review" }}{% endif %}</span><span class="s">{{ p.short | default: p.title }}</span><span class="t">{% if p.paper.title %}{{ p.paper.title }}{% else %}{{ p.summary }}{% endif %}</span><span class="st">{{ p.date | date: "%Y.%m.%d" }} →</span></a></li>
+        {%- endif %}
         {%- endfor %}
+        <li><div class="tile ghost" aria-hidden="true"><span class="plus">+</span><span class="t">{% if n == 0 %}No posts in this stage yet{% else %}Next post goes here{% endif %}</span></div></li>
       </ul>
     </div>
     {%- endfor %}

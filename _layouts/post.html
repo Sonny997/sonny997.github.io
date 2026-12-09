@@ -4,14 +4,11 @@ layout: blog
 {%- comment -%}
   One blog post. The fields come from the post's front matter (see BLOG.md).
 {%- endcomment -%}
-{%- assign path_items = "" | split: "" -%}
 {%- assign my_stage = nil -%}
-{%- assign my_item = nil -%}
+{%- assign my_sid = page.stage | append: "" -%}
 {%- for stage in site.data.reading_path.stages -%}
-  {%- for it in stage.items -%}
-    {%- if page.paper_key and it.key == page.paper_key -%}{%- assign my_stage = stage -%}{%- assign my_item = it -%}{%- endif -%}
-  {%- endfor -%}
-  {%- assign path_items = path_items | concat: stage.items -%}
+  {%- assign sid = stage.id | append: "" -%}
+  {%- if my_sid == sid -%}{%- assign my_stage = stage -%}{%- endif -%}
 {%- endfor -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 220 | plus: 1 -%}
@@ -80,18 +77,18 @@ layout: blog
         <div class="chain-row">
           <div class="chain-col">
             <h4>Builds on</h4>
-            {%- for k in page.builds_on %}{% include chain-item.html key=k items=path_items %}{% endfor -%}
+            {%- for k in page.builds_on %}{% include chain-item.html entry=k %}{% endfor -%}
             {%- if n_prev == 0 %}<span class="chain-empty">Nothing listed</span>{% endif %}
           </div>
           <span class="chain-arrow" aria-hidden="true">→</span>
           <div class="chain-col">
             <h4>This post</h4>
-            <span class="chain-item self">{{ my_item.short | default: page.title }}{% if page.venue %}<small>{{ page.venue }}</small>{% endif %}</span>
+            <span class="chain-item self">{{ page.short | default: page.title }}{% if page.venue %}<small>{{ page.venue }}</small>{% endif %}</span>
           </div>
           <span class="chain-arrow" aria-hidden="true">→</span>
           <div class="chain-col">
             <h4>Read next</h4>
-            {%- for k in page.read_next %}{% include chain-item.html key=k items=path_items %}{% endfor -%}
+            {%- for k in page.read_next %}{% include chain-item.html entry=k %}{% endfor -%}
             {%- if n_next == 0 %}<span class="chain-empty">Nothing listed</span>{% endif %}
           </div>
         </div>
