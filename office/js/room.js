@@ -111,6 +111,32 @@ export function buildRoom({ world, register }) {
     lights.tally = new THREE.MeshStandardMaterial({ color: 0xff4d4d, emissive: 0xff2a2a, emissiveIntensity: 1.4 });
     add(ego, new THREE.SphereGeometry(0.006, 12, 12), lights.tally, [0.03, 0.08, -0.066], { cast: false });
 
+    /* ---------- ring box, left open between the head camera and the laptop (decoration only) ---------- */
+    const ringBox = group(null, [-0.74, TOP, -2.2], 0.45);
+    ringBox.scale.setScalar(1.4);
+    const velvet = std(0x7d2342, { roughness: 0.95 });
+    const satin = std(0xf4ecdd, { roughness: 0.55 });
+    const RB = { w: 0.085, h: 0.042, d: 0.075 };
+    add(ringBox, rbox(RB.w, RB.h, RB.d, 0.01), velvet, [0, RB.h / 2, 0]);
+    for (const s of [-1, 1]) {  // two satin rolls; the ring stands in the slit between them
+        const roll = add(ringBox, new THREE.CylinderGeometry(0.017, 0.017, RB.w - 0.014, 20), satin, [0, RB.h - 0.007, s * 0.0175], { cast: false });
+        roll.rotation.z = Math.PI / 2;
+    }
+    const ringLid = new THREE.Group();  // hinged at the back edge, opened past upright
+    ringLid.position.set(0, RB.h, -RB.d / 2);
+    ringLid.rotation.x = -1.85;
+    ringBox.add(ringLid);
+    add(ringLid, rbox(RB.w, 0.022, RB.d, 0.01), velvet, [0, 0.011, RB.d / 2]);
+    add(ringLid, new THREE.BoxGeometry(RB.w - 0.014, 0.002, RB.d - 0.014), satin, [0, -0.001, RB.d / 2], { cast: false });
+    const ringGold = std(0xe8c35c, { roughness: 0.25, metalness: 0.45, emissive: 0x3a2a08, emissiveIntensity: 0.4 });
+    const ringY = RB.h + 0.004;
+    add(ringBox, new THREE.TorusGeometry(0.016, 0.0032, 12, 40), ringGold, [0, ringY, 0]);
+    add(ringBox, new THREE.CylinderGeometry(0.0055, 0.004, 0.006, 12), ringGold, [0, ringY + 0.0185, 0]);
+    const gem = add(ringBox, new THREE.OctahedronGeometry(0.0075, 0),
+        new THREE.MeshStandardMaterial({ color: 0xeef8ff, emissive: 0xa8dcff, emissiveIntensity: 0.55, roughness: 0.05, metalness: 0.2, flatShading: true }),
+        [0, ringY + 0.027, 0], { cast: false });
+    gem.scale.y = 1.25;
+
     /* ---------- lamp ---------- */
     const lampMat = std(C.teal, { roughness: 0.5 });
     add(world, new THREE.CylinderGeometry(0.075, 0.085, 0.02, 28), lampMat, [-1.0, TOP + 0.01, -2.82]);

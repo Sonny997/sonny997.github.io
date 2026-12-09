@@ -1,6 +1,7 @@
 // Seoul clock. It drives the clock badge, the page theme (day / night) and, in 3D, the window sky
-// and the lamp. Preview another time with ?hour=22. Clicking the badge flips day and night and is
-// remembered with the same setting the main page uses, so both pages stay in the same mode.
+// and the lamp. Preview another time with ?hour=22. Clicking the badge opens the world clock
+// (../assets/js/world-clock.js) with Washington, D.C.; from there day and night can be switched,
+// remembered with the same setting the main page uses, so all pages stay in the same mode.
 import { params } from './config.js';
 
 export function seoulNow() {
@@ -52,8 +53,7 @@ function tick() {
     document.body.dataset.theme = state.theme;
     document.documentElement.dataset.theme = state.theme === 'night' ? 'dark' : 'light';
     badge.querySelector('.clock-time').textContent = `${state.now.label} KST`;
-    badge.setAttribute('aria-label',
-        `It is ${state.now.label} in Seoul. Switch to ${state.theme === 'night' ? 'day' : 'night'} mode`);
+    badge.setAttribute('aria-label', `It is ${state.now.label} in Seoul. Show Washington, D.C. time too`);
     const key = `${state.phase}/${state.now.day}`;
     if (key === last) return;
     last = key;
@@ -66,11 +66,7 @@ export function onDaylight(fn) {
     fn(read());
 }
 
-badge.addEventListener('click', () => {
-    const next = document.body.dataset.theme === 'night' ? 'light' : 'dark';
-    try { localStorage.setItem('theme', next); } catch { /* private mode */ }
-    tick();
-});
+document.addEventListener('themesaved', tick);
 
 tick();
 setInterval(tick, 20_000);

@@ -51,7 +51,7 @@
       <a href="{{ '/#travel' | relative_url }}">Travel</a>
     </nav>
     <a class="office-link" href="{{ '/office/' | relative_url }}" title="Walk into my office in 3D"><span class="rec-dot" aria-hidden="true"></span>Office</a>
-    <button class="clock" id="clock" type="button" title="Seoul time. The page turns dark after sunset in Seoul. Click to follow Seoul time again.">
+    <button class="clock" id="clock" type="button" title="Seoul time (the page turns dark after sunset in Seoul). Click to see Washington, D.C. too.">
       <span class="clock-icon" aria-hidden="true"></span><span class="clock-place">Seoul</span><span class="clock-time" id="clock-time">--:--</span>
     </button>
     <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
@@ -76,6 +76,7 @@
 </footer>
 
 <script src="{{ '/assets/js/blog.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/world-clock.js' | relative_url }}"></script>
 {% if page.collection == "posts" %}<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="window.renderBlogMath && window.renderBlogMath()"></script>
 {% endif %}</body>

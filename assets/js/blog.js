@@ -47,8 +47,8 @@
       if (root.getAttribute("data-theme") !== want) { root.setAttribute("data-theme", want); if (themeBtn) syncToggle(); }
     }
   }
-  if (clockBtn) clockBtn.addEventListener("click", function () {
-    try { localStorage.removeItem("theme"); } catch (e) {}
+  // clicking the badge opens the world clock (world-clock.js), which can send the page back to Seoul time
+  document.addEventListener("themesaved", function () {
     tickClock();
     if (themeBtn) syncToggle();
   });

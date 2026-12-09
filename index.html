@@ -260,105 +260,53 @@ img { max-width: 100%; display: block; }
 .email-menu a:hover, .email-menu a:focus-visible { background: var(--chip); }
 .email-menu small { color: var(--muted); font-size: 13px; font-weight: 600; }
 
-/* ---------- 3D desk card ---------- */
-.desk-wrap { display: flex; flex-direction: column; gap: 10px; }
-.desk-card {
-  position: relative;
-  aspect-ratio: 4 / 3.1;
-  min-height: 280px;
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--room);
-  border: 1px solid var(--line);
-  box-shadow: 0 36px 60px -40px var(--shadow), 0 14px 24px -18px var(--shadow);
-  transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
-  transform-origin: 30% 50%;
+/* ---------- office entrance card (a still of the 3D office in a camera screen) ---------- */
+.office-wrap { display: flex; justify-content: center; }
+.office-card {
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+  width: 100%; max-width: 520px; color: var(--ink); text-decoration: none;
 }
-.desk-host { position: absolute; inset: 0; cursor: pointer; touch-action: pan-y; }
-.desk-host canvas, .stage canvas { display: block; width: 100%; height: 100%; }
-.desk-loading {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  color: var(--muted); font-size: 15px; padding: 24px; text-align: center; pointer-events: none;
+.office-card:hover { text-decoration: none; }
+.oc-screen {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3;
+  border-radius: 14px; overflow: hidden; background: var(--room);
+  box-shadow: 0 0 0 12px #1d222c, 0 0 0 13px #3a4150, 0 40px 60px -34px var(--shadow);
+  transform: perspective(1200px) rotateY(-5deg) rotateX(2deg); transform-origin: 30% 50%;
+  transition: transform .5s cubic-bezier(.22, .8, .24, 1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
 }
-.desk-open {
-  position: absolute; top: 12px; left: 12px;
-  display: inline-flex; align-items: center; gap: 6px;
-  border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px 4px 8px;
-  background: var(--surface);
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+.office-card:hover .oc-screen, .office-card:focus-visible .oc-screen { transform: none; }
+.oc-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, .8, .24, 1); }
+.office-card:hover .oc-screen img { transform: scale(1.05); }
+.oc-night, :root[data-theme="dark"] .oc-day { display: none; }
+:root[data-theme="dark"] .oc-night { display: block; }
+.oc-corner { position: absolute; width: 20px; height: 20px; border: 0 solid rgba(255, 255, 255, .9); }
+.oc-corner.tl { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; }
+.oc-corner.tr { top: 12px; right: 12px; border-top-width: 2px; border-right-width: 2px; }
+.oc-corner.bl { bottom: 12px; left: 12px; border-bottom-width: 2px; border-left-width: 2px; }
+.oc-corner.br { bottom: 12px; right: 12px; border-bottom-width: 2px; border-right-width: 2px; }
+.oc-stby, .oc-tc { position: absolute; top: 17px; display: flex; align-items: center; gap: 6px; }
+.oc-stby { left: 42px; }
+.oc-tc { right: 42px; font-variant-numeric: tabular-nums; }
+.oc-stby i { width: 8px; height: 8px; border-radius: 50%; background: #f2b84b; animation: oc-breathe 2s ease-in-out infinite; }
+.office-card:hover .oc-stby i { background: #e0524a; }
+@keyframes oc-breathe { 50% { opacity: .35; } }
+.oc-cta {
+  display: inline-flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 14px 28px -18px var(--shadow);
+  transition: border-color .2s ease, transform .2s ease;
 }
-.desk-open:hover { background: var(--surface); border-color: var(--accent); }
-.desk-open svg { width: 15px; height: 15px; color: var(--accent); }
-.desk-loading[hidden] { display: none; }
-.desk-office {
-  position: absolute; top: 12px; right: 12px;
-  display: inline-flex; align-items: center; gap: 7px;
-  border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px 4px 9px;
-  background: var(--surface);
-  background: color-mix(in srgb, var(--surface) 80%, transparent);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  color: var(--ink); font-size: 12.5px; font-weight: 700; text-decoration: none;
-}
-.desk-office:hover { background: var(--surface); border-color: #e0524a; }
-.desk-office:hover .rec-dot { animation: rec-blink 1s steps(2, start) infinite; }
-.bar .walk-in {
-  font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
-  border-radius: 999px; padding: 7px 13px; background: var(--accent-soft); color: var(--accent);
-}
-.bar .walk-in:hover { background: var(--accent); color: var(--accent-ink); }
-.no-3d .desk-open { display: none; }
-
-/* ---------- explore overlay ---------- */
-.explore {
-  position: fixed; inset: 0; z-index: 50;
-  background: var(--room);
-  display: grid; grid-template-rows: 1fr auto;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-.explore[hidden] { display: none; }
-.stage { position: relative; overflow: hidden; touch-action: none; cursor: grab; }
-.stage.dragging { cursor: grabbing; }
-.stage.hot { cursor: pointer; }
-.pins { position: absolute; inset: 0; pointer-events: none; }
-.pin { position: absolute; left: 0; top: 0; will-change: transform; }
-.pin.off { visibility: hidden; }
-.pin span {
-  pointer-events: auto; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 7px;
-  transform: translate(-50%, -100%);
-  background: var(--surface); color: var(--ink);
-  border: 1px solid var(--line);
-  padding: 5px 11px 5px 9px; border-radius: 999px;
-  font-size: 13px; font-weight: 700; white-space: nowrap;
-  box-shadow: 0 6px 14px -8px var(--shadow);
-}
-.pin span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.pin.active span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.pin.active span::before { background: var(--accent-ink); }
-.bar {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-  padding: 12px 20px; background: var(--surface); border-top: 1px solid var(--line);
-}
-.bar p { margin: 0; color: var(--muted); font-size: 14px; flex: 1 1 260px; }
-.jump { display: flex; flex-wrap: wrap; gap: 6px; }
-.jump button, .bar .close {
-  font: inherit; font-size: 14px; font-weight: 700;
-  border-radius: 999px; padding: 7px 13px; cursor: pointer;
-}
-.jump button { background: var(--chip); color: var(--ink); border: 1px solid transparent; }
-.jump button:hover, .jump button.active { border-color: var(--accent); }
-.bar .close { background: var(--ink); color: var(--bg); border: 0; }
-.tip {
-  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
-  background: var(--ink); color: var(--bg);
-  padding: 7px 11px; border-radius: 9px; font-size: 13px; line-height: 1.35;
-  box-shadow: 0 8px 18px -8px var(--shadow);
-}
-.tip strong { display: block; font-size: 14px; }
-.tip[hidden] { display: none; }
+.office-card:hover .oc-cta { border-color: #e0524a; transform: translateY(-2px); }
+.office-card:focus-visible { outline: none; }
+.office-card:focus-visible .oc-cta { outline: 3px solid var(--accent); outline-offset: 3px; }
+.oc-ring { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--ink); }
+.oc-core { width: 24px; height: 24px; border-radius: 50%; background: #e0524a; }
+.office-card:hover .oc-core { animation: oc-pulse 1.2s ease-in-out infinite; }
+@keyframes oc-pulse { 50% { transform: scale(.82); } }
+.oc-text b { display: block; font-size: 15.5px; font-weight: 800; }
+.oc-text small { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); }
 
 /* ---------- sections ---------- */
 section.block { padding: 56px 0; border-top: 1px solid var(--line); }
@@ -621,7 +569,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
 @media (max-width: 880px) {
   .hero { padding-top: 40px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
-  .desk-card { transform: none; }
+  .oc-screen { transform: none; }
   .pub { grid-template-columns: 1fr; gap: 16px; }
   .pub-thumb { max-width: 420px; }
   .cols { grid-template-columns: 1fr; gap: 40px; }
@@ -638,7 +586,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
   .award-list .yr-multi span + span::before { content: ", "; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .desk-card { transform: none; }
+  .oc-screen, .oc-screen img { transform: none !important; transition: none; }
   .pub-thumb { transition: none; }
   .theme-toggle .knob { transition: none; }
   html { scroll-behavior: auto; }
@@ -660,7 +608,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
       <a href="#travel">Travel</a>
     </nav>
     <a class="office-link" href="office/" title="Walk into my office in 3D"><span class="rec-dot" aria-hidden="true"></span>Office</a>
-    <button class="clock" id="clock" type="button" title="Seoul time. The page turns dark after sunset in Seoul. Click to follow Seoul time again.">
+    <button class="clock" id="clock" type="button" title="Seoul time (the page turns dark after sunset in Seoul). Click to see Washington, D.C. too.">
       <span class="clock-icon" aria-hidden="true"></span><span class="clock-place">Seoul</span><span class="clock-time" id="clock-time">--:--</span>
     </button>
     <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
@@ -708,17 +656,21 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
         </div>
       </div>
 
-      <div class="desk-wrap">
-        <div class="desk-card" id="desk-card">
-          <div class="desk-host" id="desk-host"></div>
-          <div class="desk-loading" id="desk-loading">Setting up the desk…</div>
-          <button class="desk-open" id="desk-open" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-            Look around my desk
-          </button>
-          <a class="desk-office" href="office/"><span class="rec-dot" aria-hidden="true"></span>Enter my office</a>
-          <noscript><div class="desk-loading">Turn on JavaScript to look around the 3D desk. Everything it links to is also on this page.</div></noscript>
-        </div>
+      <div class="office-wrap">
+        <!-- EDIT: office-day.jpg / office-night.jpg are still shots of the 3D office (office/), shown by day and by night. -->
+        <a class="office-card" href="office/" aria-label="Walk into my 3D office">
+          <span class="oc-screen">
+            <img class="oc-day" src="assets/img/office-day.jpg" alt="" width="1120" height="840">
+            <img class="oc-night" src="assets/img/office-night.jpg" alt="" width="1120" height="840">
+            <span class="oc-corner tl"></span><span class="oc-corner tr"></span><span class="oc-corner bl"></span><span class="oc-corner br"></span>
+            <span class="oc-stby"><i></i>STBY</span>
+            <span class="oc-tc">00:00:00</span>
+          </span>
+          <span class="oc-cta">
+            <span class="oc-ring" aria-hidden="true"><span class="oc-core"></span></span>
+            <span class="oc-text"><b>Walk into my office</b><small>A 3D room, seen through my head camera</small></span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -992,19 +944,6 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
   </div>
 </footer>
 
-<!-- ================= 3D explore view ================= -->
-<div class="explore" id="explore" role="dialog" aria-modal="true" aria-label="My desk in 3D" hidden>
-  <div class="stage" id="stage">
-    <div class="pins" id="pins" aria-hidden="true"></div>
-  </div>
-  <div class="bar">
-    <p>Drag to look around, scroll to zoom. Click an object to open that part of the page.</p>
-    <div class="jump" id="jump" aria-label="Go to"></div>
-    <a class="walk-in" href="office/">Walk into the office <span aria-hidden="true">→</span></a>
-    <button class="close" id="explore-close" type="button">Close</button>
-  </div>
-</div>
-<div class="tip" id="tip" hidden></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Travel photos" hidden>
   <figure id="lightbox-figure"><img id="lightbox-img" alt=""><figcaption><span id="lightbox-cap"></span><span class="lb-count" id="lightbox-count"></span></figcaption></figure>
   <button class="nav prev" id="lightbox-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -1012,9 +951,8 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
   <button class="close" id="lightbox-close" type="button">Close</button>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// EDIT: 준비되면 주소만 넣으세요. 비어 있으면 버튼은 "Soon"으로, 3D 방의 모니터는 "Coming soon"으로 보입니다.
+// EDIT: 준비되면 주소만 넣으세요. 비어 있으면 버튼은 "Soon"으로 보입니다.
 var SITE = {
   linkedin: "",   // 예: "https://www.linkedin.com/in/..."
   cv: "assets/cv.pdf"   // CV PDF는 assets/cv.pdf (새 버전은 같은 이름으로 덮어쓰기)
@@ -1053,8 +991,8 @@ function siteIsDark() {
   else if (darkMQ.addListener) darkMQ.addListener(onSystemTheme);
   syncToggle();
 
-  // Seoul clock badge. Until the visitor picks a theme, day and night follow Seoul time;
-  // clicking the badge forgets the choice and goes back to Seoul time.
+  // Seoul clock badge. Until the visitor picks a theme, day and night follow Seoul time.
+  // Clicking the badge opens the world clock (assets/js/world-clock.js) with Washington, D.C. too.
   var clockBtn = document.getElementById("clock");
   var clockTime = document.getElementById("clock-time");
   function savedTheme() {
@@ -1075,10 +1013,10 @@ function siteIsDark() {
         document.dispatchEvent(new Event("themechange"));
       }
     }
-    if (clockBtn) clockBtn.setAttribute("aria-label", "Seoul time " + label + (savedTheme() ? ". Click to let Seoul time pick day or night" : ". Day and night follow Seoul time"));
+    if (clockBtn) clockBtn.setAttribute("aria-label", "Seoul time " + label + ". Show Washington, D.C. time too");
   }
-  if (clockBtn) clockBtn.addEventListener("click", function () {
-    try { localStorage.removeItem("theme"); } catch (e) {}
+  // the world clock can send the page back to Seoul time
+  document.addEventListener("themesaved", function () {
     tickClock();
     syncToggle();
     document.dispatchEvent(new Event("themechange"));
@@ -1110,7 +1048,7 @@ function siteIsDark() {
   // scroll reveal: items fade up as they come into view, siblings one after another
   if (document.documentElement.classList.contains("js-reveal")) {
     var REVEAL = [
-      ".hero .wrap > div:first-child > *", ".desk-wrap",
+      ".hero .wrap > div:first-child > *", ".office-wrap",
       "section.block h2", ".label", ".travel-intro", ".blog-intro", ".blog-more", ".filters",
       ".news li", ".pub", ".timeline li", ".award-list li", ".duty-list li", ".skill-group", ".places .place", ".viewer"
     ];
@@ -1119,7 +1057,7 @@ function siteIsDark() {
       el.classList.add("reveal");
       var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return targets.indexOf(c) !== -1; });
       var i = Math.min(sibs.indexOf(el), 6);
-      if (el.classList.contains("desk-wrap")) i = 3;
+      if (el.classList.contains("office-wrap")) i = 3;
       el.style.setProperty("--reveal-delay", (i * 80) + "ms");
     });
     var revealObs = new IntersectionObserver(function (entries) {
@@ -1394,10 +1332,6 @@ function siteIsDark() {
         }
         blogCards.appendChild(a);
       });
-      if (posts && posts.length) {
-        window.latestPost = posts[0];
-        document.dispatchEvent(new CustomEvent("latestpost", { detail: posts[0] }));
-      }
     }).catch(function () {});
   }
 
@@ -1433,882 +1367,7 @@ function siteIsDark() {
     });
   }
 })();
-
-/* ---------- 3D desk ---------- */
-(function () {
-  "use strict";
-
-  // EDIT: 각 물건을 눌렀을 때 갈 곳 ("#섹션id" 또는 파일·URL)
-  var DESK_LINKS = {
-    research:     { label: "Research",     hint: "What I work on",         target: "#about" },
-    cv:           { label: "CV",           hint: "Opens my CV (PDF)",      target: SITE.cv },
-    github:       { label: "GitHub",       hint: "My code on GitHub",      target: "https://github.com/Sonny997" },
-    publications: { label: "Publications", hint: "Papers on the shelf",    target: "#publications" },
-    news:         { label: "News",         hint: "Notes on the board",     target: "#news" },
-    experience:   { label: "Experience",   hint: "Where I've studied",     target: "#experience" },
-    awards:       { label: "Awards",       hint: "Awards and honors",      target: "#awards" },
-    travel:       { label: "Travel",       hint: "Places I've been",       target: "#travel" },
-    blog:         { label: "Blog",         hint: "Paper reviews and study notes", target: "blog/", sameTab: true }
-  };
-  var UNIVERSITY = "Kangwon National University"; // EDIT: 벽에 걸린 액자(학위증) 글씨
-
-  var card = document.getElementById("desk-card");
-  var miniHost = document.getElementById("desk-host");
-  var loading = document.getElementById("desk-loading");
-  var openBtn = document.getElementById("desk-open");
-  var explore = document.getElementById("explore");
-  var stage = document.getElementById("stage");
-  var pinLayer = document.getElementById("pins");
-  var jump = document.getElementById("jump");
-  var closeBtn = document.getElementById("explore-close");
-  var tip = document.getElementById("tip");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function fail(msg) {
-    card.classList.add("no-3d");
-    loading.hidden = false;
-    loading.textContent = msg;
-  }
-  if (!window.THREE) {
-    fail("The 3D desk didn't load (the three.js script was blocked). Everything it links to is also on this page.");
-    return;
-  }
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  } catch (e) {
-    fail("This browser has WebGL turned off, so the 3D desk can't be shown. Everything it links to is also on this page.");
-    return;
-  }
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.setClearColor(0x000000, 0);
-  var canvas = renderer.domElement;
-  canvas.setAttribute("aria-hidden", "true");
-  miniHost.appendChild(canvas);
-
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(50, 1, 0.05, 40);
-  var FONT = "Manrope, 'Segoe UI', Arial, sans-serif";
-
-  /* ---------- helpers ---------- */
-  function rng(seed) {
-    return function () {
-      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-  function mat(color, o) {
-    var p = { color: color, roughness: 0.85, metalness: 0 };
-    if (o) for (var k in o) p[k] = o[k];
-    return new THREE.MeshStandardMaterial(p);
-  }
-  function add(mesh, parent, cast, receive) {
-    mesh.castShadow = cast !== false;
-    mesh.receiveShadow = receive !== false;
-    (parent || scene).add(mesh);
-    return mesh;
-  }
-  function box(w, h, d, m, x, y, z, parent) {
-    var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
-    b.position.set(x, y, z);
-    return add(b, parent);
-  }
-  function cyl(rt, rb, h, m, x, y, z, parent, seg) {
-    var c = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 28), m);
-    c.position.set(x, y, z);
-    return add(c, parent);
-  }
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
-  }
-  var canvasTextures = [];
-  function canvasTex(w, h, draw) {
-    var c = document.createElement("canvas");
-    c.width = w; c.height = h;
-    var ctx = c.getContext("2d");
-    draw(ctx, w, h);
-    var t = new THREE.CanvasTexture(c);
-    t.encoding = THREE.sRGBEncoding;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    t.userData = { draw: draw, ctx: ctx, w: w, h: h };
-    canvasTextures.push(t);
-    return t;
-  }
-  function redraw(t) {
-    var u = t.userData;
-    u.ctx.clearRect(0, 0, u.w, u.h);
-    u.draw(u.ctx, u.w, u.h);
-    t.needsUpdate = true;
-  }
-
-  /* ---------- palette ---------- */
-  var C = {
-    wall: 0xe1e7f0, wallSide: 0xd7dfea, trim: 0xf5f7fa,
-    desk: 0xbc8a60, deskDark: 0x8b6142, metal: 0x3c4352, frame: 0x252a35,
-    shelf: 0xece5d8, shelfBack: 0xdcd3c3, pot: 0xe9b9a4, leaf: 0x8fc09c,
-    mug: 0xf1c3ae, gold: 0xe3b54b, white: 0xf2f4f8
-  };
-  var BOOKS = [0xf2b8b5, 0xb6d4e8, 0xc5e1c0, 0xf4dd9c, 0xd5c3ea, 0xf6c9a8, 0xa9c7c9, 0xe8a9a3, 0xc9d3e6];
-
-  /* ---------- textures ---------- */
-  var floorTex = canvasTex(512, 512, function (ctx, w, h) {
-    var r = rng(5), rows = 8, rh = h / rows;
-    for (var i = 0; i < rows; i++) {
-      var off = r() * w;
-      for (var j = -1; j < 3; j++) {
-        var x = off + j * (w / 2);
-        var shade = 190 + Math.floor(r() * 22);
-        ctx.fillStyle = "rgb(" + shade + "," + Math.floor(shade * 0.78) + "," + Math.floor(shade * 0.58) + ")";
-        ctx.fillRect(x, i * rh, w / 2, rh);
-        ctx.fillStyle = "rgba(90,55,30,0.35)";
-        ctx.fillRect(x, i * rh, 2, rh);
-      }
-      ctx.fillStyle = "rgba(90,55,30,0.35)";
-      ctx.fillRect(0, i * rh, w, 2);
-      for (var g = 0; g < 7; g++) {
-        ctx.fillStyle = "rgba(120,80,45," + (0.05 + r() * 0.08).toFixed(3) + ")";
-        ctx.fillRect(0, i * rh + 6 + r() * (rh - 12), w, 1 + r() * 1.5);
-      }
-    }
-  });
-  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
-  floorTex.repeat.set(3, 3);
-
-  var dayTex = canvasTex(512, 400, function (ctx, w, h) {
-    var g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#9fcdf2"); g.addColorStop(1, "#e9f4fd");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
-    [[120, 110, 46], [165, 100, 36], [205, 118, 30], [360, 70, 34], [395, 64, 26]].forEach(function (c) {
-      ctx.beginPath(); ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.fillStyle = "#a9d1b3";
-    for (var i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(i * 64 + 10, h + 10, 70 + (i % 3) * 18, 0, Math.PI * 2); ctx.fill(); }
-  });
-  var nightTex = canvasTex(512, 400, function (ctx, w, h) {
-    var g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#141d36"); g.addColorStop(1, "#2c3a63");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    var r = rng(9);
-    for (var i = 0; i < 70; i++) {
-      ctx.fillStyle = "rgba(255,255,255," + (0.4 + r() * 0.6).toFixed(2) + ")";
-      ctx.fillRect(r() * w, r() * h * 0.75, 2, 2);
-    }
-    ctx.fillStyle = "#f6efd2"; ctx.beginPath(); ctx.arc(390, 90, 34, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#1d2a47";
-    for (var k = 0; k < 9; k++) { ctx.beginPath(); ctx.arc(k * 64 + 10, h + 10, 70 + (k % 3) * 18, 0, Math.PI * 2); ctx.fill(); }
-  });
-
-  function drawScreen(ctx, w, h) {
-    ctx.fillStyle = "#1d2433"; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#283043"; ctx.fillRect(0, 0, w, 64);
-    ["#f2a5a0", "#f4d58d", "#a6d5b2"].forEach(function (c, i) {
-      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(36 + i * 30, 32, 9, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.fillStyle = "#9aa6bf"; ctx.font = "600 26px " + FONT; ctx.fillText("cv.pdf", 140, 41);
-    var cols = ["#7cc6c8", "#d5c3ea", "#f4d58d", "#9aa6bf", "#f2b8b5"];
-    var r = rng(3);
-    for (var i = 0; i < 9; i++) {
-      ctx.fillStyle = cols[i % cols.length];
-      roundRect(ctx, 48 + (i % 3 === 1 ? 34 : 0), 106 + i * 46, 110 + r() * 260, 14, 7);
-      ctx.fill();
-    }
-    ctx.fillStyle = "#eef2fa"; ctx.font = "800 92px " + FONT; ctx.fillText("My CV", 560, 280);
-    ctx.fillStyle = "#9aa6bf"; ctx.font = "600 32px " + FONT; ctx.fillText(SITE.cv ? "Click to open the PDF" : "Coming soon", 564, 336);
-  }
-  var screenTex = canvasTex(1024, 576, drawScreen);
-
-  var keysTex = canvasTex(512, 168, function (ctx, w, h) {
-    ctx.fillStyle = "#e4e8ef"; ctx.fillRect(0, 0, w, h);
-    for (var row = 0; row < 4; row++) {
-      for (var col = 0; col < 14; col++) {
-        var x = 10 + col * 35.5, y = 10 + row * 38;
-        var kw = (row === 3 && col === 5) ? 140 : 30;
-        if (row === 3 && col > 5 && col < 10) continue;
-        ctx.fillStyle = "rgba(0,0,0,0.12)"; roundRect(ctx, x, y + 2, kw, 32, 6); ctx.fill();
-        ctx.fillStyle = "#fbfcfe"; roundRect(ctx, x, y, kw, 31, 6); ctx.fill();
-      }
-    }
-  });
-
-  function drawCork(ctx, w, h) {
-    ctx.fillStyle = "#c99f71"; ctx.fillRect(0, 0, w, h);
-    var r = rng(11);
-    for (var i = 0; i < 2600; i++) {
-      ctx.fillStyle = r() > 0.5 ? "rgba(120,80,40,0.18)" : "rgba(255,235,200,0.16)";
-      ctx.fillRect(r() * w, r() * h, 2 + r() * 3, 2 + r() * 3);
-    }
-    var notes = [
-      { x: 60, y: 54, c: "#fff3b8", a: -0.06, t: "news" },
-      { x: 320, y: 64, c: "#cfe7f5", a: 0.05 },
-      { x: 560, y: 80, c: "#f8d3cf", a: -0.04 },
-      { x: 140, y: 300, c: "#d7ecd3", a: 0.07 },
-      { x: 430, y: 312, c: "#e6dcf5", a: -0.05 }
-    ];
-    notes.forEach(function (n) {
-      ctx.save();
-      ctx.translate(n.x + 100, n.y + 90);
-      ctx.rotate(n.a);
-      ctx.fillStyle = "rgba(60,35,15,0.22)"; ctx.fillRect(-94, -82, 200, 180);
-      ctx.fillStyle = n.c; ctx.fillRect(-100, -90, 200, 180);
-      ctx.fillStyle = "#6b5d4a";
-      if (n.t) { ctx.font = "800 46px " + FONT; ctx.fillText(n.t, -72, -14); }
-      for (var k = 0; k < (n.t ? 2 : 4); k++) {
-        ctx.fillRect(-72, (n.t ? 16 : -48) + k * 30, 104 + (k % 2) * 34, 8);
-      }
-      ctx.fillStyle = "#d9534f"; ctx.beginPath(); ctx.arc(0, -78, 9, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    });
-  }
-  var corkTex = canvasTex(800, 544, drawCork);
-
-  function drawDiploma(ctx, w, h) {
-    ctx.fillStyle = "#fbf7ee"; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "#c9a55a"; ctx.lineWidth = 6; ctx.strokeRect(18, 18, w - 36, h - 36);
-    ctx.lineWidth = 2; ctx.strokeRect(32, 32, w - 64, h - 64);
-    ctx.fillStyle = "#3a3f4b"; ctx.textAlign = "center";
-    ctx.font = "800 36px " + FONT; ctx.fillText(UNIVERSITY, w / 2, 118);
-    ctx.fillStyle = "#8a8f9b";
-    for (var i = 0; i < 4; i++) ctx.fillRect(w / 2 - 190 + (i % 2) * 30, 170 + i * 36, 380 - (i % 2) * 60, 7);
-    ctx.fillStyle = "#d9b44a"; ctx.beginPath(); ctx.arc(w - 120, h - 100, 44, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#e9cf7b"; ctx.beginPath(); ctx.arc(w - 120, h - 100, 30, 0, Math.PI * 2); ctx.fill();
-    ctx.textAlign = "left";
-  }
-  var diplomaTex = canvasTex(640, 448, drawDiploma);
-
-  /* ---------- room ---------- */
-  var floor = add(new THREE.Mesh(new THREE.PlaneGeometry(9, 9), mat(0xffffff, { map: floorTex, roughness: 0.7 })), scene, false, true);
-  floor.rotation.x = -Math.PI / 2;
-
-  var back = add(new THREE.Mesh(new THREE.PlaneGeometry(9, 4.2), mat(C.wall)), scene, false, true);
-  back.position.set(0, 2.1, -1.75);
-  var leftWall = add(new THREE.Mesh(new THREE.PlaneGeometry(9, 4.2), mat(C.wallSide)), scene, false, true);
-  leftWall.position.set(-2.25, 2.1, 0); leftWall.rotation.y = Math.PI / 2;
-  var rightWall = add(new THREE.Mesh(new THREE.PlaneGeometry(9, 4.2), mat(C.wallSide)), scene, false, true);
-  rightWall.position.set(2.25, 2.1, 0); rightWall.rotation.y = -Math.PI / 2;
-  var trimMat = mat(C.trim);
-  box(4.5, 0.09, 0.02, trimMat, 0, 0.045, -1.74);
-  box(0.02, 0.09, 4.5, trimMat, -2.24, 0.045, 0.5);
-  box(0.02, 0.09, 4.5, trimMat, 2.24, 0.045, 0.5);
-
-  // window
-  var glass = add(new THREE.Mesh(new THREE.PlaneGeometry(1.06, 0.84), new THREE.MeshBasicMaterial({ map: dayTex })), scene, false, false);
-  glass.position.set(-0.78, 1.92, -1.744);
-  var wf = mat(C.white, { roughness: 0.6 });
-  box(1.16, 0.05, 0.05, wf, -0.78, 2.36, -1.72);
-  box(1.16, 0.05, 0.05, wf, -0.78, 1.48, -1.72);
-  box(0.05, 0.92, 0.05, wf, -1.34, 1.92, -1.72);
-  box(0.05, 0.92, 0.05, wf, -0.22, 1.92, -1.72);
-  box(0.03, 0.84, 0.03, wf, -0.78, 1.92, -1.725);
-  box(1.06, 0.03, 0.03, wf, -0.78, 1.92, -1.725);
-  box(1.26, 0.035, 0.12, wf, -0.78, 1.44, -1.69);
-
-  /* ---------- desk ---------- */
-  var deskMat = mat(C.desk, { roughness: 0.55 });
-  box(1.9, 0.05, 0.78, deskMat, 0.1, 0.735, -1.3);
-  var legMat = mat(C.deskDark);
-  [[-0.8, -0.96], [1.0, -0.96], [-0.8, -1.64], [1.0, -1.64]].forEach(function (p) {
-    box(0.05, 0.71, 0.05, legMat, p[0], 0.355, p[1]);
-  });
-  var TOP = 0.76;
-
-  // monitor (CV)
-  var monitor = new THREE.Group(); scene.add(monitor);
-  var metal = mat(C.metal, { roughness: 0.45, metalness: 0.3 });
-  box(0.26, 0.015, 0.18, metal, 0.2, TOP + 0.008, -1.46, monitor);
-  box(0.045, 0.32, 0.03, metal, 0.2, TOP + 0.17, -1.52, monitor);
-  box(0.94, 0.55, 0.035, mat(C.frame, { roughness: 0.4 }), 0.2, 1.2, -1.49, monitor);
-  var screen = add(new THREE.Mesh(
-    new THREE.PlaneGeometry(0.88, 0.495),
-    new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 0.95, roughness: 0.35 })
-  ), monitor, false, false);
-  screen.position.set(0.2, 1.2, -1.4715);
-
-  // keyboard and mouse
-  box(0.5, 0.018, 0.165, mat(0xffffff, { map: keysTex, roughness: 0.6 }), 0.2, TOP + 0.009, -1.08);
-  box(0.06, 0.022, 0.1, mat(0xeef0f4, { roughness: 0.5 }), 0.62, TOP + 0.011, -1.08);
-
-  // laptop (GitHub)
-  var laptopTex = canvasTex(640, 400, function (ctx, w, h) {
-    ctx.fillStyle = "#1d2433"; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#283043"; ctx.fillRect(0, 0, w, 48);
-    ctx.fillStyle = "#9aa6bf"; ctx.font = "600 22px " + FONT; ctx.fillText("~/Sonny997", 22, 32);
-    var cols = ["#7cc6c8", "#d5c3ea", "#f4d58d", "#f2b8b5"];
-    var r = rng(8);
-    for (var i = 0; i < 6; i++) {
-      ctx.fillStyle = cols[i % cols.length];
-      roundRect(ctx, 26 + (i % 2) * 26, 78 + i * 30, 70 + r() * 150, 11, 5);
-      ctx.fill();
-    }
-    ctx.fillStyle = "#eef2fa"; ctx.font = "800 66px " + FONT; ctx.fillText("GitHub", 300, 200);
-    ctx.fillStyle = "#9aa6bf"; ctx.font = "600 24px " + FONT; ctx.fillText("Click to see my code", 302, 244);
-  });
-  var laptop = new THREE.Group();
-  laptop.position.set(-0.3, TOP, -1.2); laptop.rotation.y = 0.22; scene.add(laptop);
-  var lapMat = mat(0xc9ced8, { roughness: 0.4, metalness: 0.25 });
-  box(0.34, 0.014, 0.23, lapMat, 0, 0.007, 0, laptop);
-  box(0.3, 0.002, 0.11, mat(0x2b303b, { roughness: 0.6 }), 0, 0.0145, -0.035, laptop);
-  var lid = new THREE.Group(); lid.position.set(0, 0.014, -0.112); lid.rotation.x = -0.32; laptop.add(lid);
-  box(0.34, 0.22, 0.01, lapMat, 0, 0.11, 0, lid);
-  var lapScreen = add(new THREE.Mesh(
-    new THREE.PlaneGeometry(0.31, 0.19),
-    new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xffffff, emissiveMap: laptopTex, emissiveIntensity: 0.9, roughness: 0.35 })
-  ), lid, false, false);
-  lapScreen.position.set(0, 0.112, 0.0056);
-
-  // pen
-  var pen = cyl(0.006, 0.006, 0.15, mat(0x2c6b70), -0.02, TOP + 0.006, -0.97, null, 10);
-  pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.5;
-
-  // egocentric head camera (research)
-  var ego = new THREE.Group(); ego.position.set(-0.64, TOP, -1.02); ego.rotation.y = 0.55; scene.add(ego);
-  var band = add(new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.012, 12, 44), mat(0x3a3f4b, { roughness: 0.9 })), ego);
-  band.rotation.x = Math.PI / 2; band.position.set(0, 0.012, 0.05);
-  box(0.088, 0.066, 0.05, mat(0x2e3440, { roughness: 0.5 }), 0, 0.056, -0.04, ego);
-  var lens = cyl(0.023, 0.023, 0.022, mat(0x12161d, { roughness: 0.25, metalness: 0.4 }), 0, 0.058, -0.074, ego);
-  lens.rotation.x = Math.PI / 2;
-  var lensGlass = cyl(0.016, 0.016, 0.004, mat(0x5b7fa6, { roughness: 0.08, metalness: 0.6 }), 0, 0.058, -0.086, ego);
-  lensGlass.rotation.x = Math.PI / 2;
-  var rec = add(new THREE.Mesh(new THREE.SphereGeometry(0.006, 12, 12), new THREE.MeshBasicMaterial({ color: 0xff4d4d })), ego, false, false);
-  rec.position.set(0.03, 0.08, -0.066);
-
-  // mug
-  cyl(0.04, 0.036, 0.095, mat(C.mug), 0.8, TOP + 0.048, -1.24);
-  var coffee = cyl(0.036, 0.036, 0.004, mat(0x5a3a26, { roughness: 0.3 }), 0.8, TOP + 0.088, -1.24);
-  coffee.castShadow = false;
-  var handle = add(new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.008, 10, 24), mat(C.mug)), null);
-  handle.position.set(0.842, TOP + 0.05, -1.24);
-
-  // lamp
-  var lampMat = mat(0x2c6b70, { roughness: 0.5 });
-  cyl(0.07, 0.08, 0.02, lampMat, -0.74, TOP + 0.01, -1.52);
-  var arm1 = box(0.022, 0.4, 0.022, lampMat, -0.74, TOP + 0.21, -1.5); arm1.rotation.x = 0.18;
-  var arm2 = box(0.022, 0.3, 0.022, lampMat, -0.72, TOP + 0.47, -1.38); arm2.rotation.x = -0.9;
-  var shade = add(new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.13, 28, 1, true), new THREE.MeshStandardMaterial({ color: 0x2c6b70, roughness: 0.5, side: THREE.DoubleSide })), null);
-  shade.position.set(-0.7, TOP + 0.53, -1.24); shade.rotation.x = 0.5;
-  var bulb = add(new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfff1d0 })), null, false, false);
-  bulb.position.set(-0.7, TOP + 0.49, -1.22);
-  var lampLight = new THREE.PointLight(0xffc98a, 0.5, 2.4, 2);
-  lampLight.position.set(-0.7, TOP + 0.44, -1.2);
-  scene.add(lampLight);
-
-  // plant
-  cyl(0.07, 0.055, 0.12, mat(C.pot), 0.95, TOP + 0.06, -1.52);
-  var leafMat = mat(C.leaf, { roughness: 0.7 });
-  var lr = rng(21);
-  for (var li = 0; li < 9; li++) {
-    var leaf = add(new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), leafMat), null);
-    var ang = (li / 9) * Math.PI * 2;
-    leaf.scale.set(0.028, 0.1 + lr() * 0.05, 0.016);
-    leaf.position.set(0.95 + Math.cos(ang) * 0.04, TOP + 0.2 + lr() * 0.05, -1.52 + Math.sin(ang) * 0.04);
-    leaf.rotation.set(Math.sin(ang) * 0.5, -ang, Math.cos(ang) * 0.5);
-  }
-
-  /* ---------- bookshelf (publications) ---------- */
-  var shelf = new THREE.Group();
-  shelf.position.set(-2.06, 0, -0.45); shelf.rotation.y = Math.PI / 2; scene.add(shelf);
-  var sm = mat(C.shelf, { roughness: 0.7 });
-  var SW = 1.1, SH = 1.9, SD = 0.32;
-  box(0.03, SH, SD, sm, -SW / 2, SH / 2, 0, shelf);
-  box(0.03, SH, SD, sm, SW / 2, SH / 2, 0, shelf);
-  box(SW + 0.03, 0.03, SD, sm, 0, SH, 0, shelf);
-  box(SW, 0.03, SD, sm, 0, 0.05, 0, shelf);
-  box(SW, SH, 0.015, mat(C.shelfBack), 0, SH / 2, -SD / 2 + 0.008, shelf);
-  var br = rng(42);
-  [0.065, 0.53, 0.99, 1.45].forEach(function (y, i) {
-    if (i > 0) box(SW, 0.025, SD, sm, 0, y, 0, shelf);
-    var x = -SW / 2 + 0.03;
-    var end = SW / 2 - 0.03;
-    while (x < end - 0.05) {
-      if (br() < 0.08) { x += 0.06 + br() * 0.08; continue; }
-      var bw = 0.026 + br() * 0.032;
-      var bh = 0.22 + br() * 0.13;
-      var bd = 0.19 + br() * 0.06;
-      if (x + bw > end) break;
-      box(bw, bh, bd, mat(BOOKS[Math.floor(br() * BOOKS.length)], { roughness: 0.75 }), x + bw / 2, y + 0.0125 + bh / 2, 0.02, shelf);
-      x += bw + 0.003;
-    }
-  });
-
-  // trophy (awards) on top of the shelf
-  var trophy = new THREE.Group(); trophy.position.set(-2.04, 1.915, -0.18); scene.add(trophy);
-  var goldMat = mat(C.gold, { roughness: 0.3, metalness: 0.45 });
-  box(0.13, 0.05, 0.13, mat(0x3c4352, { roughness: 0.5 }), 0, 0.025, 0, trophy);
-  cyl(0.012, 0.022, 0.09, goldMat, 0, 0.095, 0, trophy);
-  cyl(0.065, 0.03, 0.11, goldMat, 0, 0.195, 0, trophy);
-  [-1, 1].forEach(function (s) {
-    var ring = add(new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.007, 10, 24), goldMat), trophy);
-    ring.position.set(0, 0.205, s * 0.068); ring.rotation.y = Math.PI / 2;
-  });
-
-  // globe (travel) on top of the shelf
-  var globeTex = canvasTex(512, 256, function (ctx, w, h) {
-    ctx.fillStyle = "#a9cfe8"; ctx.fillRect(0, 0, w, h);
-    var r = rng(77);
-    ctx.fillStyle = "#bfe0b4";
-    for (var i = 0; i < 26; i++) {
-      ctx.beginPath();
-      ctx.ellipse(r() * w, 34 + r() * (h - 68), 14 + r() * 46, 8 + r() * 26, r() * Math.PI, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 1.5;
-    for (var y = 1; y < 6; y++) { ctx.beginPath(); ctx.moveTo(0, y * h / 6); ctx.lineTo(w, y * h / 6); ctx.stroke(); }
-    for (var x = 0; x < 12; x++) { ctx.beginPath(); ctx.moveTo(x * w / 12, 0); ctx.lineTo(x * w / 12, h); ctx.stroke(); }
-  });
-  var globe = new THREE.Group(); globe.position.set(-2.04, 1.915, -0.82); scene.add(globe);
-  var standMat = mat(0x3c4352, { roughness: 0.5 });
-  cyl(0.06, 0.07, 0.02, standMat, 0, 0.01, 0, globe);
-  cyl(0.008, 0.008, 0.1, standMat, 0, 0.06, 0, globe);
-  var ball = add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 36, 24), mat(0xffffff, { map: globeTex, roughness: 0.6 })), globe);
-  ball.position.set(0, 0.21, 0);
-  ball.rotation.order = "ZYX";
-  ball.rotation.z = 0.41;
-  var globeRing = add(new THREE.Mesh(new THREE.TorusGeometry(0.116, 0.005, 8, 48), standMat), globe);
-  globeRing.position.set(0, 0.21, 0); globeRing.rotation.y = Math.PI / 2;
-
-  /* ---------- open notebook (blog) on the right of the desk ---------- */
-  // The notebook shows the newest blog post once blog/posts.json has loaded (see "latestpost").
-  var nbPost = window.latestPost || null;
-  function wrapLines(ctx, text, maxW, maxLines) {
-    var lines = [], line = "";
-    String(text).split(/\s+/).forEach(function (word) {
-      var test = line ? line + " " + word : word;
-      if (ctx.measureText(test).width <= maxW) { line = test; return; }
-      if (line) lines.push(line);
-      line = word;
-      while (ctx.measureText(line).width > maxW && line.length > 1) {
-        var k = line.length - 1;
-        while (k > 1 && ctx.measureText(line.slice(0, k)).width > maxW) k--;
-        lines.push(line.slice(0, k));
-        line = line.slice(k);
-      }
-    });
-    if (line) lines.push(line);
-    if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + "…"; }
-    return lines;
-  }
-  function drawNotebook(ctx, w, h) {
-    ctx.save();
-    ctx.scale(w / 512, h / 352);
-    w = 512; h = 352;
-    var mid = w / 2;
-    ctx.fillStyle = "#fbf8f1"; ctx.fillRect(0, 0, w, h);
-    var fold = ctx.createLinearGradient(mid - 34, 0, mid + 34, 0);
-    fold.addColorStop(0, "rgba(120,100,70,0)");
-    fold.addColorStop(0.5, "rgba(120,100,70,0.28)");
-    fold.addColorStop(1, "rgba(120,100,70,0)");
-    ctx.fillStyle = fold; ctx.fillRect(mid - 34, 0, 68, h);
-    ctx.strokeStyle = "rgba(124,170,200,0.45)"; ctx.lineWidth = 2;
-    for (var y = 108; y < h - 18; y += 30) {
-      ctx.beginPath(); ctx.moveTo(22, y); ctx.lineTo(mid - 22, y); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(mid + 22, y); ctx.lineTo(w - 22, y); ctx.stroke();
-    }
-    var r = rng(13), i;
-    // left page: "blog", then the newest post (or scribbles before it loads)
-    ctx.fillStyle = "#2c6b70"; ctx.font = "800 52px " + FONT; ctx.fillText("blog", 30, 74);
-    if (nbPost) {
-      ctx.fillStyle = "#8a4a33"; ctx.font = "700 17px " + FONT;
-      ctx.fillText((nbPost.kind === "study" ? "Study" : "Paper Review") + " \u00b7 " + nbPost.date, 32, 102);
-      ctx.fillStyle = "#1c2333"; ctx.font = "800 25px " + FONT;
-      wrapLines(ctx, nbPost.title, mid - 56, 6).forEach(function (line, k) { ctx.fillText(line, 32, 133 + k * 30); });
-    } else {
-      ctx.fillStyle = "#5c6474";
-      for (i = 0; i < 7; i++) { roundRect(ctx, 34, 96 + i * 30, 70 + r() * 120, 7, 3.5); ctx.fill(); }
-    }
-    // right page: a small figure and notes, like a paper review
-    ctx.fillStyle = "#dcefee"; roundRect(ctx, mid + 34, 30, mid - 68, 118, 10); ctx.fill();
-    ctx.strokeStyle = "#2c6b70"; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.beginPath();
-    [[0, 92], [40, 78], [80, 84], [120, 54], [160, 60], [190, 42]].forEach(function (p, k) {
-      var px = mid + 52 + p[0], py = p[1] + 14;
-      if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
-    });
-    ctx.stroke();
-    ctx.fillStyle = "#5c6474";
-    for (var j = 0; j < 5; j++) { roundRect(ctx, mid + 34, 186 + j * 30, 60 + r() * 110, 7, 3.5); ctx.fill(); }
-    ctx.fillStyle = "#e8a9a3"; ctx.fillRect(w - 70, 0, 20, 64);
-    ctx.restore();
-  }
-  var notebookTex = canvasTex(1024, 704, drawNotebook);
-  var notebook = new THREE.Group();
-  notebook.position.set(0.87, TOP, -1.03); notebook.rotation.y = -0.32; scene.add(notebook);
-  box(0.275, 0.006, 0.19, mat(0xa9c7c9, { roughness: 0.7 }), 0, 0.003, 0, notebook);
-  box(0.262, 0.008, 0.178, mat(0xf4efe4, { roughness: 0.9 }), 0, 0.01, 0, notebook);
-  var pages = add(new THREE.Mesh(new THREE.PlaneGeometry(0.262, 0.178), mat(0xffffff, { map: notebookTex, roughness: 0.9 })), notebook, false, true);
-  pages.rotation.x = -Math.PI / 2; pages.position.set(0, 0.0145, 0);
-  var spine = cyl(0.004, 0.004, 0.18, mat(0x3c4352, { roughness: 0.5 }), 0, 0.016, 0, notebook, 10);
-  spine.rotation.x = Math.PI / 2;
-
-  /* ---------- cork board (news) ---------- */
-  var board = new THREE.Group(); scene.add(board);
-  box(0.98, 0.68, 0.03, mat(0x9e7f60, { roughness: 0.7 }), 1.15, 1.74, -1.73, board);
-  var corkPlane = add(new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.62), mat(0xffffff, { map: corkTex, roughness: 0.9 })), board, false, true);
-  corkPlane.position.set(1.15, 1.74, -1.7135);
-
-  /* ---------- diploma (experience) on the right wall ---------- */
-  var diploma = new THREE.Group();
-  diploma.position.set(2.235, 1.62, -0.8); diploma.rotation.y = -Math.PI / 2; scene.add(diploma);
-  box(0.64, 0.47, 0.03, mat(0x2f3442, { roughness: 0.5 }), 0, 0, 0, diploma);
-  var paper = add(new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.39), mat(0xffffff, { map: diplomaTex, roughness: 0.9 })), diploma, false, true);
-  paper.position.set(0, 0, 0.0165);
-
-  /* ---------- lights ---------- */
-  var hemi = new THREE.HemisphereLight(0xe6eeff, 0xb48a64, 0.6);
-  scene.add(hemi);
-  var sun = new THREE.DirectionalLight(0xfff0db, 1.15);
-  sun.position.set(-2.0, 3.6, 2.2);
-  sun.target.position.set(0, 0.8, -1);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  var sc = sun.shadow.camera;
-  sc.left = -3; sc.right = 3; sc.top = 3; sc.bottom = -1.5; sc.near = 0.5; sc.far = 10;
-  sun.shadow.bias = -0.0006;
-  sun.shadow.normalBias = 0.02;
-  scene.add(sun, sun.target);
-  var ambient = new THREE.AmbientLight(0xffffff, 0.12);
-  scene.add(ambient);
-
-  function applyTheme() {
-    var dark = siteIsDark();
-    hemi.intensity = dark ? 0.22 : 0.6;
-    sun.intensity = dark ? 0.3 : 1.15;
-    sun.color.setHex(dark ? 0x9db4ff : 0xfff0db);
-    lampLight.intensity = dark ? 1.7 : 0.5;
-    ambient.intensity = dark ? 0.07 : 0.12;
-    glass.material.map = dark ? nightTex : dayTex;
-    glass.material.needsUpdate = true;
-    requestFrame();
-  }
-  document.addEventListener("themechange", applyTheme);
-
-  /* ---------- hotspots ---------- */
-  scene.updateMatrixWorld(true);
-  var hotspots = [];
-  function hotspot(id, root, anchorFn) {
-    var info = DESK_LINKS[id];
-    if (!info) return;
-    var h = { id: id, label: info.label, hint: info.target ? info.hint : "Coming soon", target: info.target || "", sameTab: !!info.sameTab, meshes: [] };
-    root.traverse(function (o) {
-      if (!o.isMesh) return;
-      o.material = o.material.clone();
-      o.userData.hot = h;
-      o.userData.baseEmissive = o.material.emissive ? o.material.emissive.clone() : null;
-      o.userData.baseIntensity = o.material.emissiveIntensity;
-      h.meshes.push(o);
-    });
-    var bb = new THREE.Box3().setFromObject(root);
-    var c = bb.getCenter(new THREE.Vector3());
-    h.anchor = anchorFn ? anchorFn(bb, c) : new THREE.Vector3(c.x, bb.max.y + 0.07, c.z);
-
-    var pin = document.createElement("div");
-    pin.className = "pin";
-    pin.innerHTML = "<span></span>";
-    pin.firstChild.textContent = h.label;
-    pin.firstChild.addEventListener("click", function () { go(h); });
-    pinLayer.appendChild(pin);
-    h.pin = pin;
-
-    var b = document.createElement("button");
-    b.type = "button";
-    b.textContent = h.label;
-    b.addEventListener("click", function () { go(h); });
-    b.addEventListener("mouseenter", function () { setHover(h); });
-    b.addEventListener("mouseleave", function () { setHover(null); });
-    b.addEventListener("focus", function () { setHover(h); });
-    b.addEventListener("blur", function () { setHover(null); });
-    jump.appendChild(b);
-    h.button = b;
-    hotspots.push(h);
-  }
-  hotspot("research", ego);
-  hotspot("cv", monitor);
-  hotspot("github", laptop);
-  hotspot("publications", shelf, function (bb, c) { return new THREE.Vector3(c.x + 0.22, 1.2, c.z); });
-  hotspot("news", board);
-  hotspot("experience", diploma);
-  hotspot("awards", trophy);
-  hotspot("travel", globe);
-  hotspot("blog", notebook);
-  function showLatestPost(post) {
-    nbPost = post;
-    redraw(notebookTex);
-    hotspots.forEach(function (h) { if (h.id === "blog") h.hint = "Latest: " + post.title; });
-    requestFrame();
-  }
-  if (window.latestPost) showLatestPost(window.latestPost);
-  document.addEventListener("latestpost", function (e) { showLatestPost(e.detail); });
-
-  var HIGHLIGHT = new THREE.Color(0x4a3a18);
-  var hovered = null;
-  function setHover(h) {
-    if (h === hovered) return;
-    if (hovered) {
-      hovered.meshes.forEach(function (m) {
-        if (m.material.emissiveMap) m.material.emissiveIntensity = m.userData.baseIntensity;
-        else if (m.userData.baseEmissive) m.material.emissive.copy(m.userData.baseEmissive);
-      });
-      hovered.pin.classList.remove("active");
-      hovered.button.classList.remove("active");
-    }
-    hovered = h;
-    if (h) {
-      h.meshes.forEach(function (m) {
-        if (m.material.emissiveMap) m.material.emissiveIntensity = m.userData.baseIntensity * 1.35;
-        else if (m.material.emissive) m.material.emissive.copy(HIGHLIGHT);
-      });
-      h.pin.classList.add("active");
-      h.button.classList.add("active");
-    }
-    stage.classList.toggle("hot", !!h && mode === "explore");
-    requestFrame();
-  }
-
-  /* ---------- camera ---------- */
-  var VIEWS = {
-    mini:    { pos: new THREE.Vector3(0.05, 1.46, 1.32), fov: 50, yaw: 0.16, pitch: -0.34 },
-    explore: { pos: new THREE.Vector3(0.08, 1.3, 0.55),  fov: 58, yaw: 0.0,  pitch: -0.3 }
-  };
-  var mode = "mini";
-  var view = VIEWS.mini;
-  var camPos = view.pos.clone();
-  var yaw = view.yaw, pitch = view.pitch, fov = view.fov;
-  var tYaw = yaw, tPitch = pitch, tFov = fov, tPos = view.pos;
-  var dir = new THREE.Vector3(), look = new THREE.Vector3();
-
-  function setView(name) {
-    view = VIEWS[name];
-    tPos = view.pos; tFov = view.fov; tYaw = view.yaw; tPitch = view.pitch;
-  }
-
-  /* ---------- sizing and render loop ---------- */
-  function fit() {
-    var host = canvas.parentElement;
-    if (!host) return;
-    var w = Math.max(1, host.clientWidth), h = Math.max(1, host.clientHeight);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  if ("ResizeObserver" in window) {
-    var ro = new ResizeObserver(function () { fit(); requestFrame(); });
-    ro.observe(miniHost); ro.observe(stage);
-  } else {
-    window.addEventListener("resize", function () { fit(); requestFrame(); });
-  }
-
-  var cardVisible = true;
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { cardVisible = es[0].isIntersecting; requestFrame(); }).observe(card);
-  }
-  document.addEventListener("visibilitychange", requestFrame);
-
-  var clock = new THREE.Clock();
-  var rafId = 0, firstFrame = true;
-  var v = new THREE.Vector3();
-  function active() { return !document.hidden && (mode === "explore" || cardVisible); }
-  function requestFrame() { if (!rafId && active()) rafId = requestAnimationFrame(frame); }
-
-  function frame() {
-    rafId = 0;
-    var t = clock.getElapsedTime();
-    var yT = tYaw, pT = tPitch;
-    if (mode === "mini" && !reduceMotion) { yT += Math.sin(t * 0.35) * 0.06; pT += Math.sin(t * 0.27) * 0.015; }
-    var k = reduceMotion ? 1 : 0.1;
-    yaw += (yT - yaw) * k;
-    pitch += (pT - pitch) * k;
-    fov += (tFov - fov) * k;
-    camPos.lerp(tPos, reduceMotion ? 1 : 0.08);
-    camera.position.copy(camPos);
-    dir.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
-    look.copy(camPos).add(dir);
-    camera.lookAt(look);
-    if (Math.abs(camera.fov - fov) > 1e-3) { camera.fov = fov; camera.updateProjectionMatrix(); }
-    rec.material.color.setHex(reduceMotion || Math.sin(t * 3) > 0 ? 0xff4d4d : 0x5a1f1f);
-    if (!reduceMotion) ball.rotation.y += 0.004;
-
-    renderer.render(scene, camera);
-    if (mode === "explore") placePins();
-    if (firstFrame) { firstFrame = false; loading.hidden = true; }
-
-    var settling = Math.abs(yT - yaw) > 1e-4 || Math.abs(pT - pitch) > 1e-4 || camPos.distanceTo(tPos) > 1e-4;
-    if (settling || mode === "mini" || mode === "explore") requestFrame();
-  }
-
-  function placePins() {
-    var w = stage.clientWidth, h = stage.clientHeight;
-    hotspots.forEach(function (hs) {
-      v.copy(hs.anchor).project(camera);
-      var on = v.z < 1 && v.x > -1.02 && v.x < 1.02 && v.y > -1.02 && v.y < 1.1;
-      hs.pin.classList.toggle("off", !on);
-      if (on) hs.pin.style.transform = "translate(" + ((v.x + 1) / 2 * w).toFixed(1) + "px," + ((1 - v.y) / 2 * h).toFixed(1) + "px)";
-    });
-  }
-
-  /* ---------- picking ---------- */
-  var ray = new THREE.Raycaster();
-  var ndc = new THREE.Vector2();
-  function pick(x, y) {
-    var r = canvas.getBoundingClientRect();
-    ndc.x = ((x - r.left) / r.width) * 2 - 1;
-    ndc.y = -((y - r.top) / r.height) * 2 + 1;
-    ray.setFromCamera(ndc, camera);
-    var hits = ray.intersectObjects(scene.children, true);
-    for (var i = 0; i < hits.length; i++) {
-      if (hits[i].object.userData.hot) return hits[i].object.userData.hot;
-      if (hits[i].object.isMesh) return null;
-    }
-    return null;
-  }
-  function showTip(h, x, y) {
-    if (!h) { tip.hidden = true; return; }
-    tip.innerHTML = "<strong></strong><span></span>";
-    tip.firstChild.textContent = h.label;
-    tip.lastChild.textContent = h.hint;
-    tip.hidden = false;
-    var tx = Math.min(x + 16, window.innerWidth - tip.offsetWidth - 8);
-    tip.style.transform = "translate(" + tx + "px," + (y + 18) + "px)";
-  }
-
-  /* ---------- navigation ---------- */
-  var lastFocus = null;
-  function openExplore() {
-    if (mode === "explore") return;
-    lastFocus = document.activeElement;
-    explore.hidden = false;
-    document.body.classList.add("lock");
-    stage.insertBefore(canvas, pinLayer);
-    mode = "explore";
-    setView("explore");
-    fit();
-    closeBtn.focus();
-    requestFrame();
-  }
-  function closeExplore() {
-    if (mode !== "explore") return;
-    setHover(null);
-    tip.hidden = true;
-    explore.hidden = true;
-    document.body.classList.remove("lock");
-    miniHost.appendChild(canvas);
-    mode = "mini";
-    setView("mini");
-    fit();
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    requestFrame();
-  }
-  function go(h) {
-    if (!h.target) {
-      var label = h.pin.firstChild;
-      label.textContent = h.label + ": coming soon";
-      h.button.textContent = h.label + ": coming soon";
-      setTimeout(function () { label.textContent = h.label; h.button.textContent = h.label; }, 1600);
-      return;
-    }
-    if (h.target.charAt(0) === "#") {
-      closeExplore();
-      var el = document.querySelector(h.target);
-      if (el) {
-        el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-        el.focus({ preventScroll: true });
-      }
-    } else if (h.sameTab) {
-      window.location.href = h.target;
-    } else {
-      window.open(h.target, "_blank", "noopener");
-    }
-  }
-  openBtn.addEventListener("click", openExplore);
-  closeBtn.addEventListener("click", closeExplore);
-  document.addEventListener("keydown", function (e) {
-    if (mode !== "explore") return;
-    if (e.key === "Escape") { e.preventDefault(); closeExplore(); return; }
-    if (e.key === "Tab") {
-      var f = Array.prototype.slice.call(explore.querySelectorAll("button"));
-      if (!f.length) return;
-      var i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-    }
-  });
-
-  /* ---------- pointer input ---------- */
-  var down = null;
-  canvas.addEventListener("pointerdown", function (e) {
-    down = { x: e.clientX, y: e.clientY, yaw: tYaw, pitch: tPitch, moved: false };
-    if (mode === "explore") { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
-  });
-  canvas.addEventListener("pointermove", function (e) {
-    if (mode === "mini") {
-      if (e.pointerType !== "mouse") return;
-      var r = canvas.getBoundingClientRect();
-      var mx = (e.clientX - r.left) / r.width - 0.5, my = (e.clientY - r.top) / r.height - 0.5;
-      tYaw = VIEWS.mini.yaw - mx * 0.32;
-      tPitch = VIEWS.mini.pitch - my * 0.12;
-      requestFrame();
-      return;
-    }
-    if (down) {
-      var dx = e.clientX - down.x, dy = e.clientY - down.y;
-      if (!down.moved && Math.sqrt(dx * dx + dy * dy) > 5) { down.moved = true; stage.classList.add("dragging"); setHover(null); tip.hidden = true; }
-      if (down.moved) {
-        tYaw = clamp(down.yaw + dx * 0.0045, -1.2, 1.2);
-        tPitch = clamp(down.pitch + dy * 0.0035, -0.85, 0.45);
-        requestFrame();
-      }
-    } else if (e.pointerType === "mouse") {
-      var h = pick(e.clientX, e.clientY);
-      setHover(h);
-      showTip(h, e.clientX, e.clientY);
-    }
-  });
-  canvas.addEventListener("pointerup", function (e) {
-    var d = down; down = null;
-    stage.classList.remove("dragging");
-    if (!d) return;
-    if (mode === "mini") {
-      var mdx = e.clientX - d.x, mdy = e.clientY - d.y;
-      if (Math.sqrt(mdx * mdx + mdy * mdy) < 8) openExplore();
-      return;
-    }
-    if (!d.moved) {
-      var h = pick(e.clientX, e.clientY);
-      if (h) go(h);
-    }
-  });
-  canvas.addEventListener("pointercancel", function () { down = null; stage.classList.remove("dragging"); });
-  canvas.addEventListener("pointerleave", function () {
-    if (mode === "mini") { tYaw = VIEWS.mini.yaw; tPitch = VIEWS.mini.pitch; requestFrame(); }
-    else if (!down) { setHover(null); tip.hidden = true; }
-  });
-  canvas.addEventListener("wheel", function (e) {
-    if (mode !== "explore") return;
-    e.preventDefault();
-    tFov = clamp(tFov + e.deltaY * 0.02, 30, 64);
-    requestFrame();
-  }, { passive: false });
-
-  /* ---------- start ---------- */
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { [screenTex, laptopTex, corkTex, diplomaTex, notebookTex].forEach(redraw); requestFrame(); });
-  }
-  applyTheme();
-  fit();
-  requestFrame();
-})();
 </script>
+<script src="assets/js/world-clock.js"></script>
 </body>
 </html>
