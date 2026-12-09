@@ -1,0 +1,8 @@
+{%- comment -%} One paper in the "Paper chain" box. include.key: a reading-path key or any text. {%- endcomment -%}
+{%- assign ci = include.items | where: "key", include.key | first -%}
+{%- assign cp = site.posts | where: "paper_key", include.key | first -%}
+{%- if cp -%}
+<a class="chain-item" href="{{ cp.url | relative_url }}">{{ ci.short | default: cp.title }}<small>{{ ci.venue | default: cp.venue }}{% if ci.venue or cp.venue %} · {% endif %}Reviewed</small></a>
+{%- else -%}
+<span class="chain-item">{{ ci.short | default: include.key }}{% if ci.venue %}<small>{{ ci.venue }} · Not reviewed yet</small>{% endif %}</span>
+{%- endif -%}

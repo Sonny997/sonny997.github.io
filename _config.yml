@@ -1,0 +1,32 @@
+# GitHub Pages builds this site with Jekyll.
+# index.html (the main page) has no front matter, so Jekyll copies it as it is.
+# Only the blog (blog/, _posts/, _layouts/) is built from templates.
+
+title: Minsoo Kim
+description: Paper reviews and study notes on egocentric video and video understanding.
+url: "https://sonny997.github.io"
+baseurl: ""
+timezone: Asia/Seoul
+lang: ko
+
+# Post address: /blog/2026/12/10/ego4d/
+permalink: /blog/:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - BLOG.md
+  - .claude
+  - _incoming

@@ -1,0 +1,110 @@
+---
+layout: blog
+---
+{%- comment -%}
+  One blog post. The fields come from the post's front matter (see BLOG.md).
+{%- endcomment -%}
+{%- assign path_items = "" | split: "" -%}
+{%- assign my_stage = nil -%}
+{%- assign my_item = nil -%}
+{%- for stage in site.data.reading_path.stages -%}
+  {%- for it in stage.items -%}
+    {%- if page.paper_key and it.key == page.paper_key -%}{%- assign my_stage = stage -%}{%- assign my_item = it -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign path_items = path_items | concat: stage.items -%}
+{%- endfor -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 220 | plus: 1 -%}
+{%- if page.kind == "study" -%}
+  {%- assign kind_label = "Study" -%}{%- assign kind_class = "study" -%}
+{%- else -%}
+  {%- assign kind_label = "Paper Review" -%}{%- assign kind_class = "review" -%}
+{%- endif -%}
+<article style="--stage: {{ my_stage.color | default: '#a9c7c9' }}">
+  <header class="post-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ '/blog/' | relative_url }}">Blog</a><span aria-hidden="true">/</span><a href="{{ '/blog/' | relative_url }}?kind={{ kind_class }}">{{ kind_label }}</a>
+      </nav>
+      <div class="badges">
+        <span class="badge {{ kind_class }}">{{ kind_label }}</span>
+        {%- if page.venue %}<span class="badge venue">{{ page.venue }}</span>{% endif -%}
+        {%- if my_stage %}<span class="badge">Stage {{ my_stage.id }} · {{ my_stage.name }}</span>{% endif -%}
+      </div>
+      <h1>{{ page.title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+        <span class="dot" aria-hidden="true"></span><span>{{ minutes }} min read</span>
+      </div>
+      {%- if page.topics and page.topics.size > 0 %}
+      <ul class="topic-chips" aria-label="Topics">{% for t in page.topics %}<li><a href="{{ '/blog/' | relative_url }}?topic={{ t | url_encode }}">{{ t }}</a></li>{% endfor %}</ul>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="wrap post-grid">
+    <div class="post-main">
+      {%- if page.paper %}
+      <div class="paper-card">
+        <p class="label">Paper</p>
+        <p class="pt">{% if page.paper.url %}<a href="{{ page.paper.url }}" style="color: inherit; text-decoration: none;">{{ page.paper.title }}</a>{% else %}{{ page.paper.title }}{% endif %}</p>
+        {%- if page.paper.authors or page.venue %}
+        <p class="pa">{{ page.paper.authors }}{% if page.paper.authors and page.venue %} · {% endif %}{{ page.venue }}</p>
+        {%- endif %}
+        {%- if page.paper.url or page.paper.code or page.paper.project %}
+        <div class="pill-links">
+          {%- if page.paper.url %}<a href="{{ page.paper.url }}">Paper</a>{% endif -%}
+          {%- if page.paper.code %}<a href="{{ page.paper.code }}">Code</a>{% endif -%}
+          {%- if page.paper.project %}<a href="{{ page.paper.project }}">Project</a>{% endif -%}
+        </div>
+        {%- endif %}
+      </div>
+      {%- endif %}
+
+      {%- if page.tldr %}
+      <div class="tldr">
+        <p class="label">In one line</p>
+        <p>{{ page.tldr }}</p>
+      </div>
+      {%- endif %}
+
+      <div class="prose" id="prose">
+{{ content }}
+      </div>
+
+      {%- assign n_prev = page.builds_on | size -%}
+      {%- assign n_next = page.read_next | size -%}
+      {%- if n_prev > 0 or n_next > 0 %}
+      <section class="chain" aria-label="Paper chain">
+        <p class="label">Paper chain</p>
+        <div class="chain-row">
+          <div class="chain-col">
+            <h4>Builds on</h4>
+            {%- for k in page.builds_on %}{% include chain-item.html key=k items=path_items %}{% endfor -%}
+            {%- if n_prev == 0 %}<span class="chain-empty">Nothing listed</span>{% endif %}
+          </div>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <div class="chain-col">
+            <h4>This post</h4>
+            <span class="chain-item self">{{ my_item.short | default: page.title }}{% if page.venue %}<small>{{ page.venue }}</small>{% endif %}</span>
+          </div>
+          <span class="chain-arrow" aria-hidden="true">→</span>
+          <div class="chain-col">
+            <h4>Read next</h4>
+            {%- for k in page.read_next %}{% include chain-item.html key=k items=path_items %}{% endfor -%}
+            {%- if n_next == 0 %}<span class="chain-empty">Nothing listed</span>{% endif %}
+          </div>
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.previous or page.next %}
+      <nav class="post-nav" aria-label="More posts">
+        {%- if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>← Older</small><span>{{ page.previous.title }}</span></a>{% endif -%}
+        {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>Newer →</small><span>{{ page.next.title }}</span></a>{% endif -%}
+      </nav>
+      {%- endif %}
+    </div>
+    <aside class="toc" id="toc" hidden aria-label="On this page"></aside>
+  </div>
+</article>

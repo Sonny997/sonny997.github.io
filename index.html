@@ -28,6 +28,7 @@
   - LinkedIn, CV: 아래 스크립트 맨 위 SITE 에 주소를 넣으면 버튼과 3D 방의 모니터가 함께 켜집니다.
   - 논문 그림: assets/img/pub/<이름>.jpg 를 넣고 .thumb-ph 를 <img> 로 바꾸세요.
   - 3D 방의 물건이 어디로 이어지는지는 아래 스크립트의 DESK_LINKS 에서 바꿉니다.
+  - 블로그 글은 _posts/ 에 마크다운으로 씁니다 (방법은 BLOG.md). 이 페이지의 Blog 칸에는 최신 글 3개가 자동으로 보입니다.
 -->
 <style>
 /* Icons: only the six glyphs this page uses, cut from Font Awesome Free 6.5.2
@@ -516,6 +517,37 @@ section.block h2::after {
   padding: 8px 14px; background: #f4f6fa; color: #1c2333; cursor: pointer;
 }
 
+/* ---------- blog (newest posts, read from blog/posts.json) ---------- */
+.blog-intro { margin: -8px 0 24px; max-width: 40em; }
+.blog-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 24px; }
+.blog-cards:empty { display: none; }
+.blog-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px;
+  border-radius: 16px; background: var(--surface); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none;
+  box-shadow: 0 18px 30px -28px var(--shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.blog-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.blog-card .bc-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.blog-card .bc-kind { font-size: 12.5px; font-weight: 800; border-radius: 7px; padding: 2px 9px; background: var(--accent-soft); color: var(--accent); }
+.blog-card .bc-kind.study { background: var(--peach-soft); color: var(--peach-ink); }
+.blog-card .bc-venue { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.blog-card time { margin-left: auto; color: var(--muted); font-size: 12.5px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.blog-card h3 { margin: 4px 0 0; font-size: 1.02rem; line-height: 1.42; letter-spacing: -0.01em; word-break: keep-all; }
+.blog-card p {
+  margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.blog-more {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14.5px; font-weight: 700; text-decoration: none;
+  background: var(--ink); color: var(--bg); border-radius: 999px; padding: 8px 16px;
+}
+.blog-more:hover { background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 880px) { .blog-cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .blog-card { transition: none; } }
+
 footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .to-top { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
@@ -568,6 +600,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
       <a href="#about">About</a>
       <a href="#news">News</a>
       <a href="#publications">Publications</a>
+      <a href="#blog">Blog</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
       <a href="#travel">Travel</a>
@@ -704,6 +737,17 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
         </div>
       </article>
       -->
+    </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <!-- 최신 글 3개는 blog/posts.json 에서 자동으로 채워집니다. 글은 _posts/ 에 쓰세요 (BLOG.md 참고). -->
+  <section class="block" id="blog" tabindex="-1">
+    <div class="wrap">
+      <h2>Blog</h2>
+      <p class="blog-intro">Paper reviews and study notes on egocentric video and video understanding, one at a time, written in Korean.</p>
+      <div class="blog-cards" id="blog-cards" aria-live="polite"></div>
+      <a class="blog-more" href="blog/">Visit the blog <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -973,7 +1017,7 @@ function siteIsDark() {
   if (document.documentElement.classList.contains("js-reveal")) {
     var REVEAL = [
       ".hero .wrap > div:first-child > *", ".desk-wrap",
-      "section.block h2", ".label", ".travel-intro", ".filters",
+      "section.block h2", ".label", ".travel-intro", ".blog-intro", ".blog-more", ".filters",
       ".news li", ".pub", ".timeline li", ".award-list li", ".duty-list li", ".skill-group", ".places .place", ".viewer"
     ];
     var targets = Array.prototype.slice.call(document.querySelectorAll(REVEAL.join(",")));
@@ -1206,6 +1250,43 @@ function siteIsDark() {
     });
   });
 
+  // blog: the three newest posts, from blog/posts.json (Jekyll builds it from _posts/)
+  var blogCards = document.getElementById("blog-cards");
+  if (blogCards && window.fetch && location.protocol.indexOf("http") === 0) {
+    fetch("blog/posts.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).then(function (posts) {
+      (posts || []).slice(0, 3).forEach(function (p) {
+        var a = document.createElement("a");
+        a.className = "blog-card";
+        a.href = p.url;
+        var top = document.createElement("div");
+        top.className = "bc-top";
+        var kind = document.createElement("span");
+        kind.className = "bc-kind" + (p.kind === "study" ? " study" : "");
+        kind.textContent = p.kind === "study" ? "Study" : "Paper Review";
+        top.appendChild(kind);
+        if (p.venue) {
+          var v = document.createElement("span");
+          v.className = "bc-venue";
+          v.textContent = p.venue;
+          top.appendChild(v);
+        }
+        var t = document.createElement("time");
+        t.textContent = p.date;
+        top.appendChild(t);
+        var h = document.createElement("h3");
+        h.textContent = p.title;
+        a.appendChild(top);
+        a.appendChild(h);
+        if (p.summary) {
+          var s = document.createElement("p");
+          s.textContent = p.summary;
+          a.appendChild(s);
+        }
+        blogCards.appendChild(a);
+      });
+    }).catch(function () {});
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll(".bib-toggle"), function (btn) {
     btn.addEventListener("click", function () {
       var box = btn.closest(".pub-body").querySelector(".bib");
@@ -1252,7 +1333,8 @@ function siteIsDark() {
     news:         { label: "News",         hint: "Notes on the board",     target: "#news" },
     experience:   { label: "Experience",   hint: "Where I've studied",     target: "#experience" },
     awards:       { label: "Awards",       hint: "Awards and honors",      target: "#awards" },
-    travel:       { label: "Travel",       hint: "Places I've been",       target: "#travel" }
+    travel:       { label: "Travel",       hint: "Places I've been",       target: "#travel" },
+    blog:         { label: "Blog",         hint: "Paper reviews and study notes", target: "blog/", sameTab: true }
   };
   var UNIVERSITY = "Kangwon National University"; // EDIT: 벽에 걸린 액자(학위증) 글씨
 
@@ -1685,6 +1767,47 @@ function siteIsDark() {
   var globeRing = add(new THREE.Mesh(new THREE.TorusGeometry(0.116, 0.005, 8, 48), standMat), globe);
   globeRing.position.set(0, 0.21, 0); globeRing.rotation.y = Math.PI / 2;
 
+  /* ---------- open notebook (blog) on the right of the desk ---------- */
+  function drawNotebook(ctx, w, h) {
+    var mid = w / 2;
+    ctx.fillStyle = "#fbf8f1"; ctx.fillRect(0, 0, w, h);
+    var fold = ctx.createLinearGradient(mid - 34, 0, mid + 34, 0);
+    fold.addColorStop(0, "rgba(120,100,70,0)");
+    fold.addColorStop(0.5, "rgba(120,100,70,0.28)");
+    fold.addColorStop(1, "rgba(120,100,70,0)");
+    ctx.fillStyle = fold; ctx.fillRect(mid - 34, 0, 68, h);
+    ctx.strokeStyle = "rgba(124,170,200,0.45)"; ctx.lineWidth = 2;
+    for (var y = 108; y < h - 18; y += 30) {
+      ctx.beginPath(); ctx.moveTo(22, y); ctx.lineTo(mid - 22, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(mid + 22, y); ctx.lineTo(w - 22, y); ctx.stroke();
+    }
+    // left page: title and written lines
+    ctx.fillStyle = "#2c6b70"; ctx.font = "800 58px " + FONT; ctx.fillText("blog", 34, 80);
+    var r = rng(13);
+    ctx.fillStyle = "#5c6474";
+    for (var i = 0; i < 7; i++) { roundRect(ctx, 34, 96 + i * 30, 70 + r() * 120, 7, 3.5); ctx.fill(); }
+    // right page: a small figure and notes, like a paper review
+    ctx.fillStyle = "#dcefee"; roundRect(ctx, mid + 34, 30, mid - 68, 118, 10); ctx.fill();
+    ctx.strokeStyle = "#2c6b70"; ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.beginPath();
+    [[0, 92], [40, 78], [80, 84], [120, 54], [160, 60], [190, 42]].forEach(function (p, k) {
+      var px = mid + 52 + p[0], py = p[1] + 14;
+      if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    });
+    ctx.stroke();
+    ctx.fillStyle = "#5c6474";
+    for (var j = 0; j < 5; j++) { roundRect(ctx, mid + 34, 186 + j * 30, 60 + r() * 110, 7, 3.5); ctx.fill(); }
+    ctx.fillStyle = "#e8a9a3"; ctx.fillRect(w - 70, 0, 20, 64);
+  }
+  var notebookTex = canvasTex(512, 352, drawNotebook);
+  var notebook = new THREE.Group();
+  notebook.position.set(0.87, TOP, -1.03); notebook.rotation.y = -0.32; scene.add(notebook);
+  box(0.275, 0.006, 0.19, mat(0xa9c7c9, { roughness: 0.7 }), 0, 0.003, 0, notebook);
+  box(0.262, 0.008, 0.178, mat(0xf4efe4, { roughness: 0.9 }), 0, 0.01, 0, notebook);
+  var pages = add(new THREE.Mesh(new THREE.PlaneGeometry(0.262, 0.178), mat(0xffffff, { map: notebookTex, roughness: 0.9 })), notebook, false, true);
+  pages.rotation.x = -Math.PI / 2; pages.position.set(0, 0.0145, 0);
+  var spine = cyl(0.004, 0.004, 0.18, mat(0x3c4352, { roughness: 0.5 }), 0, 0.016, 0, notebook, 10);
+  spine.rotation.x = Math.PI / 2;
+
   /* ---------- cork board (news) ---------- */
   var board = new THREE.Group(); scene.add(board);
   box(0.98, 0.68, 0.03, mat(0x9e7f60, { roughness: 0.7 }), 1.15, 1.74, -1.73, board);
@@ -1733,7 +1856,7 @@ function siteIsDark() {
   function hotspot(id, root, anchorFn) {
     var info = DESK_LINKS[id];
     if (!info) return;
-    var h = { id: id, label: info.label, hint: info.target ? info.hint : "Coming soon", target: info.target || "", meshes: [] };
+    var h = { id: id, label: info.label, hint: info.target ? info.hint : "Coming soon", target: info.target || "", sameTab: !!info.sameTab, meshes: [] };
     root.traverse(function (o) {
       if (!o.isMesh) return;
       o.material = o.material.clone();
@@ -1774,6 +1897,7 @@ function siteIsDark() {
   hotspot("experience", diploma);
   hotspot("awards", trophy);
   hotspot("travel", globe);
+  hotspot("blog", notebook);
 
   var HIGHLIGHT = new THREE.Color(0x4a3a18);
   var hovered = null;
@@ -1948,6 +2072,8 @@ function siteIsDark() {
         el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
         el.focus({ preventScroll: true });
       }
+    } else if (h.sameTab) {
+      window.location.href = h.target;
     } else {
       window.open(h.target, "_blank", "noopener");
     }
@@ -2024,7 +2150,7 @@ function siteIsDark() {
 
   /* ---------- start ---------- */
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { [screenTex, laptopTex, corkTex, diplomaTex].forEach(redraw); requestFrame(); });
+    document.fonts.ready.then(function () { [screenTex, laptopTex, corkTex, diplomaTex, notebookTex].forEach(redraw); requestFrame(); });
   }
   applyTheme();
   fit();

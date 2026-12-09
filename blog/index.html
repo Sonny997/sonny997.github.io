@@ -1,0 +1,124 @@
+---
+layout: blog
+summary: Paper reviews and study notes on egocentric video and video understanding, by Minsoo Kim.
+---
+{%- comment -%}
+  Blog home. Posts come from _posts/. The reading path comes from _data/reading_path.yml.
+  Nothing here needs editing when you add a post.
+{%- endcomment -%}
+{%- assign studies = site.posts | where: "kind", "study" -%}
+{%- assign n_review = site.posts.size | minus: studies.size -%}
+{%- assign stages = site.data.reading_path.stages -%}
+{%- assign path_total = 0 -%}
+{%- assign path_done = 0 -%}
+{%- assign next_key = "" -%}
+{%- assign next_stage = "" -%}
+{%- for stage in stages -%}
+  {%- for it in stage.items -%}
+    {%- assign path_total = path_total | plus: 1 -%}
+    {%- assign hit = site.posts | where: "paper_key", it.key | first -%}
+    {%- if hit -%}
+      {%- assign path_done = path_done | plus: 1 -%}
+    {%- elsif next_key == "" -%}
+      {%- assign next_key = it.key -%}{%- assign next_stage = stage.id -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+<section class="blog-hero">
+  <div class="wrap">
+    <div>
+      <p class="label">Blog</p>
+      <h1>Research Notes</h1>
+      <p class="intro">Paper reviews and study notes on egocentric video and video understanding. Each review works through one key equation and ends with the paper to read next.</p>
+      <p class="intro ko">1인칭 영상과 비디오 이해 연구를 공부하며 쓰는 논문 리뷰와 개념 정리입니다.</p>
+      <ul class="stats" aria-label="Blog at a glance">
+        <li><b>{{ n_review }}</b> paper reviews</li>
+        <li><b>{{ studies.size }}</b> study notes</li>
+        <li>Reading path <b>{{ path_done }} / {{ path_total }}</b></li>
+      </ul>
+    </div>
+    <div class="streak-card" id="streak">
+      <div class="streak-head"><strong>Writing streak</strong><span id="streak-sum">{{ site.posts.size }} posts</span></div>
+      <div class="streak-grid" id="streak-grid" role="img" aria-label="Posts per day over the last 20 weeks"></div>
+      <div class="streak-foot"><span id="streak-range"></span><span class="legend" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i> More</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="posts" tabindex="-1">
+  <div class="wrap">
+    <h2>Posts</h2>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter posts">
+        <button type="button" data-kind="all" aria-pressed="true">All<span class="n">{{ site.posts.size }}</span></button>
+        <button type="button" data-kind="review" aria-pressed="false">Paper Review<span class="n">{{ n_review }}</span></button>
+        <button type="button" data-kind="study" aria-pressed="false">Study<span class="n">{{ studies.size }}</span></button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr-only">Search posts</span>
+        <input type="search" id="post-search" placeholder="Search posts" autocomplete="off">
+      </label>
+    </div>
+    <div class="topics" id="topics" role="group" aria-label="Topics" hidden></div>
+
+    <ol class="post-list" id="post-list">
+      {%- for post in site.posts %}
+      {%- if post.kind == "study" -%}{%- assign k = "study" -%}{%- assign kl = "Study" -%}{%- else -%}{%- assign k = "review" -%}{%- assign kl = "Paper Review" -%}{%- endif -%}
+      {%- capture txt %}{{ post.title }} {{ post.summary }} {{ post.paper.title }} {{ post.venue }} {{ post.topics | join: " " }}{% endcapture %}
+      <li class="post-item" data-kind="{{ k }}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-topics="{{ post.topics | join: '|' | escape }}" data-text="{{ txt | strip_html | strip_newlines | escape }}">
+        <time class="mono" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+        <div>
+          <div class="badges"><span class="badge {{ k }}">{{ kl }}</span>{% if post.venue %}<span class="badge venue">{{ post.venue }}</span>{% endif %}</div>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          {%- if post.paper.title %}<p class="full">{{ post.paper.title }}</p>{% endif %}
+          {%- if post.summary %}<p class="summary">{{ post.summary }}</p>{% endif %}
+          {%- if post.topics and post.topics.size > 0 %}<ul class="topic-chips">{% for t in post.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        {%- if post.thumb %}<a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.thumb | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="empty" id="post-empty"{% if site.posts.size > 0 %} hidden{% endif %}>No posts yet. The first paper review is on its way.</p>
+  </div>
+</section>
+
+<section class="block" id="path" tabindex="-1">
+  <div class="wrap">
+    <h2>Reading path</h2>
+    <p class="path-intro">The order I am reading in, from the basics of video models to streaming egocentric video. A tile turns into a link once its review is up.</p>
+    <div class="stage-tabs" role="tablist" aria-label="Stages" data-current="{{ next_stage }}">
+      {%- for stage in stages -%}
+      {%- assign done = 0 -%}
+      {%- for it in stage.items -%}{%- assign hit = site.posts | where: "paper_key", it.key | first -%}{%- if hit -%}{%- assign done = done | plus: 1 -%}{%- endif -%}{%- endfor %}
+      <button class="stage-tab" type="button" role="tab" id="tab-{{ stage.id }}" aria-controls="stage-{{ stage.id }}" aria-selected="false" data-stage="{{ stage.id }}" style="--stage: {{ stage.color }}"><span class="num">{{ stage.id }}</span>{{ stage.name }}<span class="count">{{ done }}/{{ stage.items.size }}</span></button>
+      {%- endfor %}
+    </div>
+    {%- for stage in stages %}
+    {%- assign done = 0 -%}
+    {%- for it in stage.items -%}{%- assign hit = site.posts | where: "paper_key", it.key | first -%}{%- if hit -%}{%- assign done = done | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- assign pct = 0 -%}
+    {%- if stage.items.size > 0 %}{% assign pct = done | times: 100 | divided_by: stage.items.size %}{% endif %}
+    <div class="stage-panel" role="tabpanel" id="stage-{{ stage.id }}" aria-labelledby="tab-{{ stage.id }}" data-stage="{{ stage.id }}" style="--stage: {{ stage.color }}">
+      <div class="stage-meta">
+        <h3>Stage {{ stage.id }}. {{ stage.name }}<small>{{ stage.ko }}</small></h3>
+        <div class="meter" aria-hidden="true"><span style="width: {{ pct }}%"></span></div>
+        <span class="meter-text">{{ done }} of {{ stage.items.size }} reviewed</span>
+      </div>
+      <ul class="tiles">
+        {%- for it in stage.items %}
+        {%- assign hit = site.posts | where: "paper_key", it.key | first %}
+        <li>
+          {%- if hit %}
+          <a class="tile" href="{{ hit.url | relative_url }}"><span class="v">{{ it.venue }}</span><span class="s">{{ it.short }}</span><span class="t">{{ it.title }}</span><span class="st">Reviewed →</span></a>
+          {%- else %}
+          <div class="tile{% if it.key == next_key %} next{% endif %}"><span class="v">{{ it.venue }}</span><span class="s">{{ it.short }}</span><span class="t">{{ it.title }}</span><span class="st">{% if it.key == next_key %}Up next{% else %}To read{% endif %}</span></div>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
