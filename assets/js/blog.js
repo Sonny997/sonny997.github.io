@@ -70,7 +70,7 @@
     var state = { kind: "all", topic: "", q: "" };
 
     var params = new URLSearchParams(location.search);
-    if (params.get("kind") === "review" || params.get("kind") === "study") state.kind = params.get("kind");
+    if (["review", "study", "tools"].indexOf(params.get("kind")) !== -1) state.kind = params.get("kind");
     if (params.get("topic")) state.topic = params.get("topic");
     if (params.get("q")) { state.q = params.get("q"); search.value = state.q; }
 

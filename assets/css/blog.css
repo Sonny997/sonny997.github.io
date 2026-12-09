@@ -165,6 +165,8 @@ section.block h2::after {
 }
 .badge.review { background: var(--accent-soft); color: var(--accent); }
 .badge.study { background: var(--peach-soft); color: var(--peach-ink); }
+.badge.tools { background: #e6eaf6; color: #3b4f86; }
+:root[data-theme="dark"] .badge.tools { background: #1f2638; color: #b9c6ee; }
 .badge.venue { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .topic-chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -387,11 +389,14 @@ a.tile:hover { transform: translateY(-3px); box-shadow: 0 20px 30px -22px var(--
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose blockquote.key { background: var(--accent-soft); border-left-color: var(--accent); }
 .prose blockquote.question { background: var(--peach-soft); border-left-color: var(--peach-ink); }
-.prose blockquote.key::before, .prose blockquote.question::before {
+.prose blockquote.warn { background: #fdf1e3; border-left-color: #c2791f; }
+:root[data-theme="dark"] .prose blockquote.warn { background: #34281a; }
+.prose blockquote.key::before, .prose blockquote.question::before, .prose blockquote.warn::before {
   display: block; margin-bottom: 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
 }
 .prose blockquote.key::before { content: "Key point"; color: var(--accent); }
 .prose blockquote.question::before { content: "My question"; color: var(--peach-ink); }
+.prose blockquote.warn::before { content: "Watch out"; color: #c2791f; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { border-bottom: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
 .prose th { font-weight: 800; background: var(--chip); }

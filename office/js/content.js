@@ -183,13 +183,15 @@ function fromHome(doc) {
     return news;
 }
 
+export const kindLabel = (k) => ({ study: 'Study', tools: 'Tools' })[k] || 'Paper Review';
+
 function fromPosts(posts) {
     const list = fill('blog', 'posts');
     list.replaceChildren(...posts.slice(0, 6).map((p) => {
         const a = h('a', 'post');
         a.href = p.url;
         const top = h('span', 'post-top');
-        top.append(h('span', `chip ${p.kind === 'study' ? 'chip-study' : 'chip-venue'}`, p.kind === 'study' ? 'Study' : 'Paper Review'));
+        top.append(h('span', `chip chip-${p.kind === 'review' ? 'venue' : p.kind}`, kindLabel(p.kind)));
         if (p.venue) top.append(h('span', 'post-venue', p.venue));
         top.append(h('time', '', p.date));
         a.append(top, h('b', '', p.title));

@@ -4,6 +4,6 @@ layout: null
 {%- comment -%} The newest posts, read by the Blog section on the main page (index.html). {%- endcomment -%}
 [
 {%- for post in site.posts limit: 6 %}
-  {"title": {{ post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "date": {{ post.date | date: "%Y.%m.%d" | jsonify }}, "kind": {% if post.kind == "study" %}"study"{% else %}"review"{% endif %}, "venue": {{ post.venue | jsonify }}, "summary": {{ post.summary | jsonify }}}{% unless forloop.last %},{% endunless %}
+  {"title": {{ post.title | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "date": {{ post.date | date: "%Y.%m.%d" | jsonify }}, "kind": {% if post.kind == "study" %}"study"{% elsif post.kind == "tools" %}"tools"{% else %}"review"{% endif %}, "venue": {{ post.venue | jsonify }}, "summary": {{ post.summary | jsonify }}}{% unless forloop.last %},{% endunless %}
 {%- endfor %}
 ]

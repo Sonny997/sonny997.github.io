@@ -7,7 +7,8 @@ summary: Paper reviews and study notes on egocentric video and video understandi
   Nothing here needs editing when you add a post.
 {%- endcomment -%}
 {%- assign studies = site.posts | where: "kind", "study" -%}
-{%- assign n_review = site.posts.size | minus: studies.size -%}
+{%- assign tools = site.posts | where: "kind", "tools" -%}
+{%- assign n_review = site.posts.size | minus: studies.size | minus: tools.size -%}
 {%- assign stages = site.data.reading_path.stages -%}
 {%- assign stages_started = 0 -%}
 {%- for stage in stages -%}
@@ -33,6 +34,9 @@ summary: Paper reviews and study notes on egocentric video and video understandi
       <ul class="stats" aria-label="Blog at a glance">
         <li><b>{{ n_review }}</b> paper reviews</li>
         <li><b>{{ studies.size }}</b> study notes</li>
+        {%- if tools.size > 0 %}
+        <li><b>{{ tools.size }}</b> tool {% if tools.size == 1 %}guide{% else %}guides{% endif %}</li>
+        {%- endif %}
         <li>Stages started <b>{{ stages_started }} / {{ stages.size }}</b></li>
       </ul>
     </div>
@@ -52,6 +56,7 @@ summary: Paper reviews and study notes on egocentric video and video understandi
         <button type="button" data-kind="all" aria-pressed="true">All<span class="n">{{ site.posts.size }}</span></button>
         <button type="button" data-kind="review" aria-pressed="false">Paper Review<span class="n">{{ n_review }}</span></button>
         <button type="button" data-kind="study" aria-pressed="false">Study<span class="n">{{ studies.size }}</span></button>
+        <button type="button" data-kind="tools" aria-pressed="false">Tools<span class="n">{{ tools.size }}</span></button>
       </div>
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -63,7 +68,7 @@ summary: Paper reviews and study notes on egocentric video and video understandi
 
     <ol class="post-list" id="post-list">
       {%- for post in site.posts %}
-      {%- if post.kind == "study" -%}{%- assign k = "study" -%}{%- assign kl = "Study" -%}{%- else -%}{%- assign k = "review" -%}{%- assign kl = "Paper Review" -%}{%- endif -%}
+      {%- if post.kind == "study" -%}{%- assign k = "study" -%}{%- assign kl = "Study" -%}{%- elsif post.kind == "tools" -%}{%- assign k = "tools" -%}{%- assign kl = "Tools" -%}{%- else -%}{%- assign k = "review" -%}{%- assign kl = "Paper Review" -%}{%- endif -%}
       {%- capture txt %}{{ post.title }} {{ post.summary }} {{ post.paper.title }} {{ post.venue }} {{ post.topics | join: " " }}{% endcapture %}
       <li class="post-item" data-kind="{{ k }}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-topics="{{ post.topics | join: '|' | escape }}" data-text="{{ txt | strip_html | strip_newlines | escape }}">
         <time class="mono" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>

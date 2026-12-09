@@ -14,6 +14,8 @@ layout: blog
 {%- assign minutes = words | divided_by: 220 | plus: 1 -%}
 {%- if page.kind == "study" -%}
   {%- assign kind_label = "Study" -%}{%- assign kind_class = "study" -%}
+{%- elsif page.kind == "tools" -%}
+  {%- assign kind_label = "Tools" -%}{%- assign kind_class = "tools" -%}
 {%- else -%}
   {%- assign kind_label = "Paper Review" -%}{%- assign kind_class = "review" -%}
 {%- endif -%}

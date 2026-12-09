@@ -9,7 +9,7 @@ GitHub Pages가 Jekyll로 블로그를 만들어 주기 때문에, 마크다운 
 | 파일 | 하는 일 |
 | --- | --- |
 | `_posts/` | 글이 들어가는 곳. 글 하나 = 파일 하나 |
-| `_drafts/` | 글 틀(리뷰, 공부). 여기 있는 파일은 사이트에 올라가지 않음 |
+| `_drafts/` | 글 틀(리뷰, 공부, 도구). 여기 있는 파일은 사이트에 올라가지 않음 |
 | `_data/reading_path.yml` | Reading path의 다섯 단계 이름과 색. 칸(타일)은 여기 적지 않고, 글을 올릴 때마다 자동으로 생김 |
 | `blog/index.html` | 블로그 첫 화면. 고칠 일 없음 |
 | `blog/posts.json` | 메인 페이지 Blog 칸이 최신 글 3개를 읽어 가는 목록. 고칠 일 없음 |
@@ -19,7 +19,8 @@ GitHub Pages가 Jekyll로 블로그를 만들어 주기 때문에, 마크다운 
 
 ## 새 글 쓰기
 
-1. `_drafts/paper-review-template.md` (리뷰) 또는 `_drafts/study-template.md` (공부)를 복사합니다.
+1. `_drafts/paper-review-template.md` (리뷰), `_drafts/study-template.md` (공부), `_drafts/tools-template.md` (서버·도구 사용법) 중 하나를 복사합니다.
+   - 도구 글(`kind: tools`)은 Reading path에 들어가지 않으니 `stage` 는 적지 않습니다.
 2. `_posts/` 에 `날짜-영문-이름.md` 로 저장합니다. 예: `_posts/2026-12-10-ego4d.md`
    - 날짜는 꼭 `YYYY-MM-DD-` 로 시작해야 글로 인식됩니다.
    - 이름은 영문 소문자와 `-` 만 쓰세요. 글 주소가 `/blog/2026/12/10/ego4d/` 가 됩니다.
@@ -38,7 +39,7 @@ git push
 | --- | --- | --- |
 | `title` | 글 제목 | 필요 |
 | `date` | 날짜. 오늘보다 미래면 사이트에 안 보임 | 필요 |
-| `kind` | `review` (논문 리뷰) 또는 `study` (공부) | 필요 |
+| `kind` | `review` (논문 리뷰), `study` (공부), `tools` (서버·도구 사용법) 중 하나 | 필요 |
 | `stage` | Reading path 단계 번호 0~4. 적으면 그 단계에 이 글의 칸이 하나 생김 | 권장 |
 | `short` | 짧은 이름 (예: `"Ego4D"`). Reading path 칸과 Paper chain에 보이고, 다른 글이 이 글을 찾을 때 쓰는 이름 | 권장 |
 | `summary` | 목록과 메인 페이지 카드에 보이는 한두 문장 | 권장 |
@@ -90,6 +91,9 @@ $$
 
 > 읽으면서 든 의문.
 {: .question}
+
+> 조심할 점 (도구 글에서 주로 씀).
+{: .warn}
 ```
 
 ## Reading path 와 Paper chain

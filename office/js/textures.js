@@ -222,7 +222,7 @@ export function notebookTexture(post) {
         c.fillStyle = '#2c6b70'; c.font = `800 52px ${FONT}`; c.fillText('blog', 30, 74);
         if (post) {
             c.fillStyle = '#8a4a33'; c.font = `700 17px ${FONT}`;
-            c.fillText(`${post.kind === 'study' ? 'Study' : 'Paper Review'} · ${post.date}`, 32, 102);
+            c.fillText(`${{ study: 'Study', tools: 'Tools' }[post.kind] || 'Paper Review'} · ${post.date}`, 32, 102);
             c.fillStyle = '#1c2333'; c.font = `800 25px ${FONT}`;
             wrap(c, post.title, mid - 56, 6).forEach((line, k) => c.fillText(line, 32, 133 + k * 30));
         } else {

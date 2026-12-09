@@ -10,7 +10,7 @@
   {%- if p_key != "" and p_key == ci_slug -%}{%- assign ci_post = p -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
 {%- if ci_post -%}
-<a class="chain-item" href="{{ ci_post.url | relative_url }}">{{ ci_post.short | default: ci_post.title }}<small>{% if ci_post.kind == "study" %}Study note{% else %}{{ ci_post.venue }}{% if ci_post.venue %} · {% endif %}Reviewed{% endif %}</small></a>
+<a class="chain-item" href="{{ ci_post.url | relative_url }}">{{ ci_post.short | default: ci_post.title }}<small>{% if ci_post.kind == "study" %}Study note{% elsif ci_post.kind == "tools" %}Tools{% else %}{{ ci_post.venue }}{% if ci_post.venue %} · {% endif %}Reviewed{% endif %}</small></a>
 {%- else -%}
 <span class="chain-item">{{ ci_name }}<small>{% if include.entry contains " (" %}{{ include.entry | split: " (" | last | remove: ")" }} · {% endif %}Not yet</small></span>
 {%- endif -%}

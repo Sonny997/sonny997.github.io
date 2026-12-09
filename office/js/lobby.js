@@ -87,7 +87,7 @@ document.addEventListener('content-ready', (e) => {
     if (post) {
         box.hidden = false;
         box.querySelector('a').href = post.url;
-        box.querySelector('.lp-kind').textContent = post.kind === 'study' ? 'Study' : 'Paper Review';
+        box.querySelector('.lp-kind').textContent = { study: 'Study', tools: 'Tools' }[post.kind] || 'Paper Review';
         box.querySelector('.lp-date').textContent = post.date;
         box.querySelector('.lp-title').textContent = post.title;
     }

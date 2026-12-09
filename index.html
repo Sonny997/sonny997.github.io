@@ -534,6 +534,8 @@ section.block h2::after {
 .blog-card .bc-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .blog-card .bc-kind { font-size: 12.5px; font-weight: 800; border-radius: 7px; padding: 2px 9px; background: var(--accent-soft); color: var(--accent); }
 .blog-card .bc-kind.study { background: var(--peach-soft); color: var(--peach-ink); }
+.blog-card .bc-kind.tools { background: #e6eaf6; color: #3b4f86; }
+:root[data-theme="dark"] .blog-card .bc-kind.tools { background: #1f2638; color: #b9c6ee; }
 .blog-card .bc-venue { font-size: 12.5px; font-weight: 800; color: var(--muted); }
 .blog-card time { margin-left: auto; color: var(--muted); font-size: 12.5px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
 .blog-card h3 { margin: 4px 0 0; font-size: 1.02rem; line-height: 1.42; letter-spacing: -0.01em; word-break: keep-all; }
@@ -1313,8 +1315,8 @@ function siteIsDark() {
         var top = document.createElement("div");
         top.className = "bc-top";
         var kind = document.createElement("span");
-        kind.className = "bc-kind" + (p.kind === "study" ? " study" : "");
-        kind.textContent = p.kind === "study" ? "Study" : "Paper Review";
+        kind.className = "bc-kind" + (p.kind === "study" || p.kind === "tools" ? " " + p.kind : "");
+        kind.textContent = p.kind === "study" ? "Study" : p.kind === "tools" ? "Tools" : "Paper Review";
         top.appendChild(kind);
         if (p.venue) {
           var v = document.createElement("span");
