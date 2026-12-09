@@ -1,7 +1,7 @@
 // Fills the office panels from the main page (../index.html) and the blog's post list, so there is
 // one place to edit: change the main page and the office follows. If the main page can't be read
 // (for example when this folder is opened as a file), each panel points to the main page instead.
-import { SOURCES } from './config.js';
+import { SOURCES, ROADMAP } from './config.js';
 import { refreshPanel } from './ui.js';
 
 const homeUrl = new URL(SOURCES.homeUrl, location.href);
@@ -38,7 +38,11 @@ function fromHome(doc) {
     if (who) fill('about', 'affil').replaceChildren(...copy(who).childNodes);
     const intro = fill('about', 'intro');
     intro.replaceChildren(...[...doc.querySelectorAll('.hero .intro')].map((p) => { const c = copy(p); c.className = ''; return c; }));
-    fill('about', 'interests').replaceChildren(...[...doc.querySelectorAll('.hero .chips li')].map((li) => h('li', '', text(li))));
+    const interests = [...doc.querySelectorAll('.hero .chips li')].map(text);
+    fill('about', 'interests').replaceChildren(...interests.map((t) => h('li', '', t)));
+    fill('research', 'interests').replaceChildren(...interests.map((t) => h('li', '', t)));
+    const kw = document.getElementById('lobby-keywords');
+    if (kw && interests.length) kw.textContent = interests.map((t) => t.replace(/\b(?!LLM)[A-Z][a-z]/g, (m) => m.toLowerCase())).join(', ');
     fill('about', 'education').replaceChildren(...[...doc.querySelectorAll('#experience .timeline.edu li')].map((li) => {
         const item = h('li');
         item.append(h('b', '', text(li.querySelector('h4'))), h('span', '', `${text(li.querySelector('.when'))} · ${text(li.querySelector('.role'))}`));
@@ -195,16 +199,31 @@ function fromPosts(posts) {
     if (!posts.length) list.replaceChildren(h('p', 'p-note', 'No posts yet. The first one is on its way.'));
 }
 
+// The Research panel comes from the roadmap in config.js (the whiteboard draws the same steps).
+function fromRoadmap() {
+    fill('research', 'roadmap').replaceChildren(...ROADMAP.steps.map((s, i) => {
+        const li = h('li', s.now ? 'now' : '');
+        li.append(h('span', 'rm-num', String(i + 1).padStart(2, '0')), h('b', '', s.title));
+        if (s.now) li.append(h('span', 'rm-now', 'now'));
+        const ul = h('ul');
+        (s.notes || []).forEach((n) => ul.append(h('li', '', n)));
+        li.append(ul);
+        return li;
+    }));
+    fill('research', 'question').textContent = ROADMAP.question;
+}
+fromRoadmap();
+
 function fallback() {
     for (const t of document.querySelectorAll('template[id^="tpl-"]')) {
-        for (const slot of t.content.querySelectorAll('[data-fill]:not([data-fill="photo"])')) {
+        for (const slot of t.content.querySelectorAll('[data-fill]:not([data-fill="photo"]):not([data-local])')) {
             if (slot.dataset.fill !== 'posts') slot.replaceChildren(Object.assign(h('p', 'p-note'),
                 { innerHTML: 'This part is read from the <a href="../">main page</a>, which could not be loaded here.' }));
         }
     }
 }
 
-export const content = { news: [], posts: [] };
+export const content = { news: [], posts: [], loaded: false };
 
 async function load() {
     const [home, posts] = await Promise.allSettled([
@@ -219,6 +238,7 @@ async function load() {
     content.posts = posts.status === 'fulfilled' && Array.isArray(posts.value) ? posts.value : [];
     fromPosts(content.posts);
     refreshPanel();
+    content.loaded = true;
     document.dispatchEvent(new CustomEvent('content-ready', { detail: content }));
 }
 

@@ -552,6 +552,9 @@ section.block h2::after {
 
 footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.foot .visitors { display: inline-flex; align-items: center; gap: 8px; }
+.foot .visitors[hidden] { display: none; }
+.foot .visitors b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .to-top { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
 .to-top:hover { color: var(--ink); }
 
@@ -940,6 +943,7 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
 <footer>
   <div class="wrap foot">
     <span>© 2026 Minsoo Kim. All rights reserved.</span>
+    <span class="visitors" data-visitors hidden><span class="rec-dot" aria-hidden="true"></span>You are visitor <b></b></span>
     <a class="to-top" href="#about">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
@@ -1369,5 +1373,6 @@ function siteIsDark() {
 })();
 </script>
 <script src="assets/js/world-clock.js"></script>
+<script src="assets/js/visitors.js"></script>
 </body>
 </html>

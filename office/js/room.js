@@ -1,10 +1,10 @@
 // The room and everything in it: the desk from the main page, grown into a whole office.
 import { THREE } from './three.js';
-import { ROOM, byId } from './config.js';
+import { ROOM, ROADMAP, byId } from './config.js';
 import { std, rbox, add, rod, rng, TAU } from './util.js';
 import {
     plankTexture, skyTexture, screenTexture, laptopTexture, keyboardTexture, corkTexture,
-    diplomaTexture, notebookTexture, posterTexture, rugTexture,
+    diplomaTexture, notebookTexture, posterTexture, rugTexture, whiteboardTexture, calendarTexture,
 } from './textures.js';
 
 const C = {
@@ -178,11 +178,27 @@ export function buildRoom({ world, register }) {
     const spine = add(note, new THREE.CylinderGeometry(0.004, 0.004, 0.18, 10), std(C.metal), [0, 0.016, 0]);
     spine.rotation.x = Math.PI / 2;
 
-    /* ---------- cork board (News) ---------- */
+    /* ---------- cork board and wall calendar (News) ---------- */
     const board = group('news');
-    add(board, rbox(1.12, 0.78, 0.035, 0.008), std(0x9e7f60, { roughness: 0.7 }), [1.75, 1.82, ROOM.back + 0.02]);
+    add(board, rbox(1.12, 0.78, 0.035, 0.008), std(0x9e7f60, { roughness: 0.7 }), [1.7, 1.82, ROOM.back + 0.02]);
     const corkMat = std(0xffffff, { map: corkTexture(), roughness: 0.9 });
-    add(board, new THREE.PlaneGeometry(1.05, 0.71), corkMat, [1.75, 1.82, ROOM.back + 0.0385], { cast: false });
+    add(board, new THREE.PlaneGeometry(1.05, 0.71), corkMat, [1.7, 1.82, ROOM.back + 0.0385], { cast: false });
+    // the calendar hangs on a nail to the right; scene.js redraws it with today's date and the latest news
+    add(board, rbox(0.42, 0.59, 0.012, 0.004), std(0xe9e6de, { roughness: 0.8 }), [2.6, 1.9, ROOM.back + 0.008]);
+    const calMat = std(0xffffff, { map: calendarTexture(null, null), roughness: 0.75 });
+    add(board, new THREE.PlaneGeometry(0.4, 0.5625), calMat, [2.6, 1.9, ROOM.back + 0.0145], { cast: false });
+    add(board, new THREE.CylinderGeometry(0.008, 0.008, 0.03, 10), std(C.metal), [2.6, 2.2, ROOM.back + 0.015]).rotation.x = Math.PI / 2;
+
+    /* ---------- whiteboard above the monitor (Research) ---------- */
+    const wb = group('research', [0.15, 2.04, ROOM.back]);
+    add(wb, rbox(1.46, 0.86, 0.03, 0.01), std(0xc5ccd6, { roughness: 0.4, metalness: 0.3 }), [0, 0, 0.016]);
+    add(wb, new THREE.PlaneGeometry(1.4, 0.8), std(0xffffff, { map: whiteboardTexture(ROADMAP), roughness: 0.3 }), [0, 0, 0.0325], { cast: false });
+    add(wb, rbox(0.9, 0.025, 0.06, 0.006), std(0xc5ccd6, { roughness: 0.4, metalness: 0.3 }), [0, -0.44, 0.045]);
+    [[-0.3, C.teal], [-0.18, 0xd6453a], [-0.06, 0x2a4f86]].forEach(([x, col]) => {
+        const pen = add(wb, new THREE.CylinderGeometry(0.008, 0.008, 0.1, 10), std(col, { roughness: 0.5 }), [x, -0.418, 0.05]);
+        pen.rotation.z = Math.PI / 2;
+    });
+    add(wb, rbox(0.1, 0.03, 0.045, 0.006), std(0x3c4352, { roughness: 0.8 }), [0.2, -0.413, 0.047]);  // eraser
 
     /* ---------- bookshelf (Publications) on the left wall ---------- */
     const shelf = group('publications', [-2.83, 0, -1.3], Math.PI / 2);
@@ -275,7 +291,7 @@ export function buildRoom({ world, register }) {
     tLens.rotation.x = Math.PI / 2;
     add(tripod, new THREE.SphereGeometry(0.009, 10, 10), lights.tally, [0.07, 1.29, 0.061], { cast: false });
 
-    return { skyMat, pagesMat, corkMat, ball, lights };
+    return { skyMat, pagesMat, corkMat, calMat, ball, lights };
 }
 
-export { skyTexture, notebookTexture, corkTexture };
+export { skyTexture, notebookTexture, corkTexture, calendarTexture };

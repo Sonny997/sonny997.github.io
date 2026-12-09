@@ -292,3 +292,145 @@ export function rugTexture() {
         });
     });
 }
+
+const HAND = "Caveat, 'Segoe Print', 'Comic Sans MS', cursive";
+
+// A slightly wobbly marker line, so the whiteboard looks hand drawn.
+function marker(c, pts, r) {
+    c.beginPath();
+    pts.forEach(([x, y], i) => {
+        const jx = x + (r() - 0.5) * 4, jy = y + (r() - 0.5) * 4;
+        if (i === 0) c.moveTo(jx, jy); else c.lineTo(jx, jy);
+    });
+    c.stroke();
+}
+function markerBox(c, x, y, w, h, r) {
+    marker(c, [[x, y], [x + w, y + 2], [x + w - 2, y + h], [x + 2, y + h - 2], [x, y - 3]], r);
+}
+function markerArrow(c, x1, y, x2, r) {
+    marker(c, [[x1, y], [(x1 + x2) / 2, y + 3], [x2, y]], r);
+    marker(c, [[x2 - 26, y - 20], [x2, y], [x2 - 26, y + 20]], r);
+}
+
+// The whiteboard: the research roadmap from config.js (ROADMAP).
+export function whiteboardTexture(map) {
+    return canvasTex(1792, 1024, (c, W, H) => {
+        const r = rng(23);
+        const g = c.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#fdfefe'); g.addColorStop(1, '#eef2f5');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        for (let i = 0; i < 7; i++) {  // old marker ghosts
+            c.fillStyle = 'rgba(120,140,160,0.05)';
+            c.beginPath(); c.ellipse(r() * W, r() * H, 120 + r() * 160, 30 + r() * 40, r() * 3, 0, TAU); c.fill();
+        }
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        const BLUE = '#2a4f86', RED = '#d6453a', GREY = '#56606f';
+
+        c.fillStyle = BLUE;
+        c.font = `700 96px ${HAND}`;
+        c.fillText(map.title, 96, 140);
+        c.strokeStyle = BLUE; c.lineWidth = 5;
+        marker(c, [[96, 164], [96 + c.measureText(map.title).width * 0.55, 170], [96 + c.measureText(map.title).width, 162]], r);
+
+        const steps = map.steps;
+        const gap = 170, boxW = Math.min(690, (W - 160 - gap * (steps.length - 1)) / steps.length), top = 236;
+        const x0 = (W - (boxW * steps.length + gap * (steps.length - 1))) / 2;
+        // lay out every box first, so all boxes share the height of the tallest
+        const laid = steps.map((s) => {
+            c.font = `700 82px ${HAND}`;
+            const title = wrap(c, s.title, boxW - 64, 3);
+            c.font = `500 46px ${HAND}`;
+            const notes = (s.notes || []).flatMap((n) => wrap(c, n, boxW - 104, 2).map((ln, k) => (k ? '   ' : '- ') + ln));
+            return { s, title, notes, h: 100 + title.length * 80 + 24 + notes.length * 54 + 26 };
+        });
+        const boxH = Math.max(380, ...laid.map((l) => l.h));
+        laid.forEach(({ s, title, notes }, i) => {
+            const x = x0 + i * (boxW + gap);
+            const col = s.now ? RED : BLUE;
+            c.strokeStyle = col; c.lineWidth = 7;
+            markerBox(c, x, top, boxW, boxH, r);
+            c.fillStyle = col;
+            c.font = `700 52px ${HAND}`;
+            c.fillText(String(i + 1).padStart(2, '0'), x + 34, top + 70);
+            c.font = `700 82px ${HAND}`;
+            title.forEach((ln, k) => c.fillText(ln, x + 34, top + 160 + k * 80));
+            c.fillStyle = GREY;
+            c.font = `500 46px ${HAND}`;
+            notes.forEach((ln, k) => c.fillText(ln, x + 40, top + 160 + title.length * 80 + 24 + k * 54));
+            if (s.now) {  // "I am here"
+                c.fillStyle = RED;
+                c.font = `700 58px ${HAND}`;
+                c.save(); c.translate(x + boxW - 150, top - 26); c.rotate(-0.08); c.fillText('★ now!', 0, 0); c.restore();
+            }
+            if (i < steps.length - 1) {
+                c.strokeStyle = BLUE; c.lineWidth = 7;
+                markerArrow(c, x + boxW + 30, top + boxH / 2, x + boxW + gap - 30, r);
+            }
+        });
+
+        // the question underneath, and a tiny doodle: a video becomes an answer
+        c.fillStyle = BLUE;
+        c.font = `700 68px ${HAND}`;
+        c.fillText(map.question, 110, 850);
+        c.strokeStyle = GREY; c.lineWidth = 5;
+        const fx = 1290, fy = 780;
+        markerBox(c, fx, fy, 170, 110, r);
+        for (let k = 0; k < 3; k++) markerBox(c, fx + 14 + k * 52, fy + 22, 40, 66, r);
+        markerArrow(c, fx + 190, fy + 55, fx + 280, r);
+        c.strokeStyle = RED;
+        marker(c, [[fx + 300, fy + 10], [fx + 420, fy + 8], [fx + 422, fy + 88], [fx + 340, fy + 90], [fx + 318, fy + 118], [fx + 322, fy + 90], [fx + 300, fy + 88], [fx + 300, fy + 10]], r);
+        c.fillStyle = RED; c.font = `700 56px ${HAND}`;
+        c.fillText('Q → A', fx + 318, fy + 68);
+
+        // the marker tray stains
+        c.fillStyle = 'rgba(42,79,134,0.08)'; c.fillRect(0, H - 26, W, 26);
+    });
+}
+
+// The wall calendar next to the cork board: this month in Seoul, today circled, and the latest news.
+export function calendarTexture(now, latest) {
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    return canvasTex(512, 720, (c, W, H) => {
+        c.fillStyle = '#fdfcf8'; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#d9483b'; c.fillRect(0, 0, W, 150);
+        c.fillStyle = 'rgba(0,0,0,0.25)';
+        for (let k = 0; k < 9; k++) { c.beginPath(); c.arc(40 + k * 54, 22, 7, 0, TAU); c.fill(); }
+        c.fillStyle = '#fff'; c.textAlign = 'center';
+        if (now) {
+            setFit(c, MONTHS[now.month - 1].toUpperCase(), W - 60, 64, 800, FONT);
+            c.fillText(MONTHS[now.month - 1].toUpperCase(), W / 2, 96);
+            c.font = `700 28px ${FONT}`;
+            c.fillText(String(now.year), W / 2, 134);
+        }
+        const cw = (W - 40) / 7, gx = 20, gy = 196;
+        c.font = `800 22px ${FONT}`;
+        'SMTWTFS'.split('').forEach((d, i) => { c.fillStyle = i === 0 ? '#d9483b' : '#7b8494'; c.fillText(d, gx + cw * (i + 0.5), gy); });
+        if (now) {
+            const first = new Date(Date.UTC(now.year, now.month - 1, 1)).getUTCDay();
+            const days = new Date(Date.UTC(now.year, now.month, 0)).getUTCDate();
+            const rh = 56;
+            c.font = `700 26px ${FONT}`;
+            for (let d = 1; d <= days; d++) {
+                const i = first + d - 1, col = i % 7, row = Math.floor(i / 7);
+                const x = gx + cw * (col + 0.5), y = gy + 50 + row * rh;
+                c.fillStyle = col === 0 ? '#d9483b' : '#2b303b';
+                c.fillText(String(d), x, y);
+                if (d === now.day) {  // circled by hand
+                    c.strokeStyle = '#d9483b'; c.lineWidth = 4;
+                    c.beginPath(); c.ellipse(x, y - 9, 28, 24, -0.2, 0.15, TAU + 0.5); c.stroke();
+                }
+            }
+        }
+        // notes strip: the newest item from News on the main page
+        c.textAlign = 'left';
+        c.strokeStyle = '#e4e1d8'; c.lineWidth = 2;
+        for (const y of [598, 646, 694]) { c.beginPath(); c.moveTo(24, y); c.lineTo(W - 24, y); c.stroke(); }
+        c.fillStyle = '#9aa1ad'; c.font = `800 18px ${FONT}`;
+        c.fillText('NOTES', 24, 572);
+        if (latest) {
+            c.fillStyle = '#2a4f86'; c.font = `700 36px ${HAND}`;
+            const lines = wrap(c, `${latest.date}  ${latest.text}`, W - 48, 2);
+            lines.forEach((ln, k) => c.fillText(ln, 24, 636 + k * 48));
+        }
+    });
+}

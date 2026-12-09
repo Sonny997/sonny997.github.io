@@ -25,10 +25,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232c6b70%22/%3E%3Ccircle cx=%2276%22 cy=%2224%22 r=%2210%22 fill=%22%23e0524a%22/%3E%3Ctext x=%2246%22 y=%2268%22 font-size=%2244%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EMK%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/office.css?v=2">
+<link rel="stylesheet" href="css/office.css?v=3">
 </head>
 <body>
 
@@ -73,6 +73,7 @@
       </div>
       <p class="plate-affil"><a href="https://visualai.khu.ac.kr/" target="_blank" rel="noopener">Visual AI Lab</a>, Kyung Hee University</p>
       <p class="plate-tagline">I study video from the egocentric view, recorded through the eyes of the person living each moment. So this office is shown the same way: through a camera on my head.</p>
+      <p class="plate-keywords"><b>Keywords</b> <span id="lobby-keywords">egocentric video, video question answering, video understanding, video question grounding, multimodal LLMs</span></p>
       <div class="plate-links">
         <a class="btn btn-primary" href="mailto:raser0405@khu.ac.kr">Email</a>
         <a class="btn btn-ghost" href="../assets/cv.pdf" target="_blank" rel="noopener">CV</a>
@@ -80,6 +81,7 @@
         <a class="btn btn-ghost" href="../blog/">Blog</a>
       </div>
       <p class="only-sm">Prefer a plain page? <a href="../">Main site</a></p>
+      <p class="visitors" data-visitors hidden><span class="rec-live" aria-hidden="true"></span><span>You are visitor <b></b>. Thanks for dropping by!</span></p>
     </header>
 
     <div class="cam">
@@ -113,7 +115,10 @@
     </aside>
   </div>
   <div class="lobby-floor"></div>
-  <p class="credit">3D office framework adapted from <a href="https://github.com/jong980812/walk-in-homepage" target="_blank" rel="noopener">walk-in-homepage</a> by Jongseo Lee (MIT)</p>
+  <div class="lobby-foot">
+    <p class="own"><b>Like this office?</b> The code is open: fork it, tell Claude about yourself, and film your own room. <a href="https://github.com/Sonny997/Sonny997.github.io" target="_blank" rel="noopener">See it on GitHub ↗</a></p>
+    <p class="credit">3D office framework adapted from <a href="https://github.com/jong980812/walk-in-homepage" target="_blank" rel="noopener">walk-in-homepage</a> by Jongseo Lee (MIT)</p>
+  </div>
 </section>
 
 <!-- Section chips: a keyboard and phone friendly way into every panel -->
@@ -166,6 +171,15 @@
   <ul class="timeline" data-fill="education"></ul>
 </template>
 
+<template id="tpl-research">
+  <p class="p-lead">Where my research is heading, one step at a time.</p>
+  <ol class="roadmap" data-fill="roadmap" data-local></ol>
+  <p class="roadmap-q" data-fill="question" data-local></p>
+  <h3 class="p-sub">Research interests</h3>
+  <ul class="tag-list" data-fill="interests"></ul>
+  <p class="panel-more"><a href="../#publications">See my papers on the main page →</a></p>
+</template>
+
 <template id="tpl-publications">
   <div class="pub-list" data-fill="pubs"></div>
   <p class="panel-more"><a href="../#publications">Filter by topic on the main page →</a></p>
@@ -204,6 +218,7 @@
 </template>
 
 <script src="../assets/js/world-clock.js"></script>
-<script type="module" src="js/main.js?v=2"></script>
+<script src="../assets/js/visitors.js"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

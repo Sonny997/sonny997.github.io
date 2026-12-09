@@ -27,6 +27,8 @@ defaults:
       layout: post
 
 exclude:
+  - README.md
+  - LICENSE
   - BLOG.md
   - .claude
   - _incoming

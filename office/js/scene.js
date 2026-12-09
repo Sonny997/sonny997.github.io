@@ -4,13 +4,14 @@ import { THREE } from './three.js';
 import { OVERVIEW, KEEP_IN_VIEW, CAMERA_BOUNDS, reduceMotion, canHover } from './config.js';
 import { UP, setMaxAnisotropy } from './util.js';
 import { onDaylight } from './clock.js';
-import { buildRoom, skyTexture, notebookTexture, corkTexture } from './room.js';
+import { buildRoom, skyTexture, notebookTexture, corkTexture, calendarTexture } from './room.js';
 import { state, view, markers, measureLabels, openPanel, openLink, closePanel, canvas, panel } from './ui.js';
 import { look, gazeHot } from './hud.js';
+import { content } from './content.js';
 
 async function fontsReady() {
     if (!document.fonts) return;
-    const loads = ['800 64px Manrope', '700 28px Manrope', '600 28px Manrope'].map((f) => document.fonts.load(f));
+    const loads = ['800 64px Manrope', '700 28px Manrope', '600 28px Manrope', '700 64px Caveat', '500 44px Caveat'].map((f) => document.fonts.load(f));
     await Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 2500))]);
 }
 
@@ -55,14 +56,22 @@ export async function initScene() {
     }
 
     const room = buildRoom({ world, register });
-    const { skyMat, pagesMat, corkMat, ball, lights } = room;
+    const { skyMat, pagesMat, corkMat, calMat, ball, lights } = room;
 
-    /* ---------- content on objects: newest post on the notebook, newest news date on the board ---------- */
-    document.addEventListener('content-ready', (e) => {
-        const { posts, news } = e.detail;
+    /* ---------- content on objects: newest post on the notebook, newest news on the board and calendar ---------- */
+    const cal = { now: null, latest: null };
+    const drawCalendar = () => { calMat.map?.dispose(); calMat.map = calendarTexture(cal.now, cal.latest); calMat.needsUpdate = true; };
+    // content.js may finish before the room is built, so apply what is already loaded and listen for more
+    const applyContent = ({ posts, news }) => {
         if (posts[0]) { pagesMat.map?.dispose(); pagesMat.map = notebookTexture(posts[0]); pagesMat.needsUpdate = true; }
-        if (news[0]) { corkMat.map?.dispose(); corkMat.map = corkTexture(news[0].date); corkMat.needsUpdate = true; }
-    });
+        if (news[0]) {
+            corkMat.map?.dispose(); corkMat.map = corkTexture(news[0].date); corkMat.needsUpdate = true;
+            cal.latest = news[0];
+            drawCalendar();
+        }
+    };
+    document.addEventListener('content-ready', (e) => applyContent(e.detail));
+    if (content.loaded) applyContent(content);
 
     /* ---------- time of day ---------- */
     // Night is a late study session: the room goes dim and cool and the desk lamp takes over.
@@ -72,7 +81,8 @@ export async function initScene() {
         dusk:  { hemi: 1.7,  sky: 0xffffff, ground: 0xd9ccb6, sun: 1.9,  tint: 0xffdcc0, lamp: 0.7,  ceiling: 0xe6e0e2, panel: 0xffecd6 },
         night: { hemi: 1.05, sky: 0xa9b9ee, ground: 0x4a4460, sun: 0.3,  tint: 0xb9c8ff, lamp: 2.8,  ceiling: 0x2b3450, panel: 0x46507a },
     };
-    onDaylight(({ phase }) => {
+    onDaylight(({ phase, now }) => {
+        if (cal.now?.day !== now.day) { cal.now = now; drawCalendar(); }  // a new day in Seoul
         skyMat.map?.dispose();
         skyMat.map = skyTexture(phase);
         skyMat.needsUpdate = true;
