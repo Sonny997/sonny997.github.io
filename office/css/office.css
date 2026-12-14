@@ -596,7 +596,7 @@ body.inside .rec-core { width: 20px; height: 20px; border-radius: 4px; }
 .board-directory button:hover { border-color: var(--accent); }
 .board-directory .num { width: 20px; height: 20px; font-size: 11px; }
 
-/* Bottom of the lobby: an invitation to make your own office, and the credit for the 3D framework. */
+/* Bottom of the lobby: an invitation to make your own office. */
 .lobby-foot {
     position: absolute;
     left: 24px; right: 24px; bottom: 10px;
@@ -620,7 +620,6 @@ body.inside .rec-core { width: 20px; height: 20px; border-radius: 4px; }
 }
 .own b { color: var(--ink); }
 .own a { font-weight: 800; white-space: nowrap; }
-.credit { font-size: 11.5px; }
 
 /* ---------- Section chips and hint ---------- */
 
