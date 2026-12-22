@@ -21,6 +21,11 @@ GitHub Pages가 Jekyll로 블로그를 만들어 주기 때문에, 마크다운 
 
 1. `_drafts/paper-review-template.md` (리뷰), `_drafts/study-template.md` (공부), `_drafts/tools-template.md` (서버·도구 사용법) 중 하나를 복사합니다.
    - 도구 글(`kind: tools`)은 Reading path에 들어가지 않으니 `stage` 는 적지 않습니다.
+   - 리뷰 틀은 세 부분입니다.
+     - 앞: Abstract, Introduction, Figure 1, Method, Conclusion. Method는 예시 하나를 끝까지 따라가며 단계별로 자세히 씁니다.
+     - 가운데: Related Work, Main Results, Ablation Study, Error Analysis, Limitation.
+     - 맨 뒤: 연구 노트 표 (Problem부터 Limitation까지 9항목).
+     - `<!-- -->` 안의 안내는 화면에 보이지 않습니다.
 2. `_posts/` 에 `날짜-영문-이름.md` 로 저장합니다. 예: `_posts/2026-12-10-ego4d.md`
    - 날짜는 꼭 `YYYY-MM-DD-` 로 시작해야 글로 인식됩니다.
    - 이름은 영문 소문자와 `-` 만 쓰세요. 글 주소가 `/blog/2026/12/10/ego4d/` 가 됩니다.
