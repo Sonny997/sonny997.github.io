@@ -410,6 +410,15 @@ section.block h2::after {
   font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .timeline .gpa span { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
+.timeline .gpa small { color: var(--muted); font-size: 13px; font-weight: 600; }
+.credits { display: flex; gap: 4px; max-width: 380px; margin-top: 10px; }
+.credit-part { min-width: 0; }
+.credit-bar { height: 8px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+.credit-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.credit-part.phd .credit-bar i { background: var(--peach-ink); }
+.credit-label { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.credit-label b { color: var(--ink); font-weight: 700; }
+.credit-part.done .credit-label { color: var(--accent); }
 .fine { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .plain li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; }
@@ -814,7 +823,19 @@ footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top:
               <h4>Kyung Hee University</h4>
               <p class="role">Integrated M.S.-Ph.D. in Computer Science and Engineering</p>
               <p class="note">Visual AI Lab, Advisor: Prof. Jung Uk Kim</p>
-              <p class="gpa"><span>GPA</span> 4.23 / 4.3</p>
+              <!-- EDIT: 학기마다 성적이 나오면 GPA와 학점 막대를 고치세요. 학점은 3학점 과목 기준, A+ 4.3 / A0 4.0 / B+ 3.3.
+                   통합과정 학점은 처음 24학점이 M.S., 그다음 36학점이 Ph.D.입니다. 막대의 width를 (들은 학점 / 24 또는 36)로 바꾸면 됩니다. -->
+              <p class="gpa"><span>GPA</span> 4.03 / 4.3 <small>· 24 credits</small></p>
+              <div class="credits" role="img" aria-label="Credits: M.S. 24 of 24, Ph.D. 0 of 36">
+                <div class="credit-part ms done" style="flex: 24">
+                  <div class="credit-bar"><i style="width: 100%"></i></div>
+                  <span class="credit-label">M.S. <b>24 / 24</b> ✓</span>
+                </div>
+                <div class="credit-part phd" style="flex: 36">
+                  <div class="credit-bar"><i style="width: 0%"></i></div>
+                  <span class="credit-label">Ph.D. <b>0 / 36</b></span>
+                </div>
+              </div>
               </div>
             </li>
             <li>
